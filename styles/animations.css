@@ -1,4 +1,5 @@
-/* Keyframes — imported before components that reference them */
+/* Keyframes — imported before components that reference them.
+   Solo transform / translate / opacity: se animan en el compositor. */
 @keyframes orbFloat {
   0% {
     opacity: 0;
@@ -46,13 +47,15 @@
   }
 }
 
+/* Usa `translate` (no `transform`) para no pisar el transform propio del
+   elemento, p. ej. el centrado del indicador de scroll o los hover. */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    translate: 0 24px;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
   }
 }

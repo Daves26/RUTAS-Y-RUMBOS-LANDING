@@ -9,6 +9,14 @@
 
 html {
   scroll-behavior: smooth;
+  /* Los anclajes no quedan bajo la barra fija */
+  scroll-padding-top: 76px;
+}
+
+@media (min-width: 769px) {
+  html {
+    scroll-padding-top: 96px;
+  }
 }
 
 body {

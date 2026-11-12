@@ -51,7 +51,8 @@ Rutas y Rumbos Landing/
 │   ├── partnership.css
 │   ├── contact.css
 │   ├── footer.css
-│   └── utilities.css
+│   ├── utilities.css
+│   └── motion.css      # Revelado al hacer scroll, transiciones entre páginas, reduced-motion
 ├── package.json
 ├── package-lock.json
 └── dist/               # Salida de `npm run build` (no versionar en producción si se prefiere)
@@ -80,7 +81,7 @@ Rutas y Rumbos Landing/
 - Menú móvil accesible (ARIA, Escape, cierre al redimensionar).
 - Cursor personalizado en escritorio (con opción de cursor estándar y persistencia).
 - Scroll suave al inicio desde el logo.
-- **IntersectionObserver** para animaciones al entrar en vista.
+- **Movimiento** (`motion.js` + `styles/motion.css`): revelado al hacer scroll con IntersectionObserver, fundido de imágenes diferidas y transiciones entre páginas con View Transitions (la tarjeta del destino se expande en el hero de su página). Solo se animan `opacity`, `transform` y `translate`; se respeta `prefers-reduced-motion`.
 - **Tema:** clase `light` en `<html>`, preferencia guardada y sincronización opcional con `prefers-color-scheme`.
 - **Formulario → WhatsApp:** construye el texto y abre `wa.me` con el número configurado.
 

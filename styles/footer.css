@@ -15,7 +15,7 @@ footer {
 .footer-github-link {
   font-size: 33px;
   color: var(--muted-text);
-  transition: color 0.2s;
+  transition: color 0.2s ease, transform 0.3s var(--ease-out);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -24,6 +24,7 @@ footer {
 
 .footer-github-link:hover {
   color: var(--white);
+  transform: translateY(-2px);
 }
 
 .footer-brand {

@@ -72,7 +72,7 @@
   padding: 28px 22px;
   position: relative;
   overflow: hidden;
-  transition: background 0.3s, var(--theme-transition);
+  transition: background-color 0.35s ease;
 }
 
 @media (min-width: 769px) {
@@ -87,7 +87,7 @@
   inset: 0;
   background: linear-gradient(135deg, var(--orange-subtle) 0%, transparent 60%);
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity 0.45s ease;
 }
 
 .service-card:hover {
@@ -109,12 +109,12 @@
   justify-content: center;
   margin-bottom: 28px;
   font-size: 22px;
-  transition: transform 0.3s;
+  transition: transform 0.4s var(--ease-out);
   color: var(--white);
 }
 
 .service-card:hover .service-icon {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.04);
 }
 
 .service-card h3 {
@@ -136,7 +136,7 @@
   color: var(--orange);
   font-size: 20px;
   display: inline-block;
-  transition: transform 0.3s;
+  transition: transform 0.4s var(--ease-out);
 }
 
 .service-card:hover .service-arrow {

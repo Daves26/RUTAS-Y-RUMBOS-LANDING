@@ -8,6 +8,35 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <link rel="icon" type="image/x-icon" href="/logo-rutas-y-rumbos.png">
+<!-- Transición entre páginas: espera a que el documento esté leído y enlaza la
+     tarjeta del destino con el hero de su página (se expande al entrar y se
+     recoge al volver). Va en línea para ejecutarse antes del primer pintado. -->
+<link rel="expect" href="#pie" blocking="render">
+<script>
+(function () {
+  var NAME = 'dest-hero';
+  function link(transition, url) {
+    var match = url && new URL(url).pathname.match(/\/destinos\/([^/]+)/);
+    var card = match && document.querySelector('.dest-card[href*="/destinos/' + match[1] + '/"]');
+    if (!card) return;
+    var box = card.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= window.innerHeight) return; // fuera de pantalla: solo fundido
+    card.style.viewTransitionName = NAME;
+    var clear = function () { card.style.viewTransitionName = ''; };
+    transition.finished.then(clear, clear); // también si el navegador la omite
+  }
+  // Llegando desde un destino
+  window.addEventListener('pagereveal', function (e) {
+    document.querySelectorAll('.dest-card').forEach(function (c) { c.style.viewTransitionName = ''; });
+    var from = window.navigation && navigation.activation && navigation.activation.from;
+    if (e.viewTransition && from) link(e.viewTransition, from.url);
+  });
+  // Saliendo hacia un destino
+  window.addEventListener('pageswap', function (e) {
+    if (e.viewTransition && e.activation) link(e.viewTransition, e.activation.entry.url);
+  });
+})();
+</script>
 <script type="module" src="script.js" defer></script>
 </head>
 <body>
@@ -310,7 +339,7 @@
   </div>
 </section>
 
-<footer>
+<footer id="pie">
   <div class="footer-brand">
     <img src="/logo-rutas-y-rumbos.png" alt="Rutas y Rumbos">
     <a href="https://github.com/Daves26" target="_blank" rel="noopener noreferrer" class="footer-github-link" aria-label="Visitar GitHub">

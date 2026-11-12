@@ -1,0 +1,101 @@
+/* Movimiento compartido: revelado al hacer scroll, fundido de imágenes,
+   transiciones entre páginas y respeto a "reducir movimiento". */
+
+/* ── Revelado al entrar en pantalla (clases gestionadas por motion.js) ── */
+.reveal {
+  opacity: 0;
+  translate: 0 22px;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.6s ease var(--reveal-delay, 0ms),
+    translate 0.75s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+/* ── Imágenes diferidas ── */
+img.img-pending {
+  opacity: 0;
+}
+
+img.img-ready {
+  transition: opacity 0.5s ease;
+}
+
+/* ── Transiciones entre páginas (View Transitions entre documentos) ── */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Entrar a un destino: la página nueva sube ligeramente. */
+@keyframes vt-enter-forward {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Volver al inicio: la página baja ligeramente. */
+@keyframes vt-enter-back {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: vt-fade-out 0.2s ease both;
+}
+
+::view-transition-new(root) {
+  animation: vt-enter-back 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* La tarjeta del destino se expande hasta ser el hero de su página (y al revés). */
+::view-transition-group(dest-hero) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(dest-hero),
+::view-transition-new(dest-hero) {
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-group(site-nav),
+::view-transition-group(detail-nav) {
+  animation-duration: 0.3s;
+}
+
+/* ── Accesibilidad: sin movimiento si el sistema lo pide ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

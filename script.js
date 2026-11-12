@@ -1,5 +1,6 @@
 import './style.css';
 import './image-fallback.js';
+import { initReveal, initImageFade } from './motion.js';
 
 // Menú móvil (panel accesible)
 const siteNav = document.getElementById('siteNav');
@@ -51,19 +52,59 @@ window.sendWhatsApp = function () {
   window.open(`https://wa.me/573107777106?text=${encodeURIComponent(text)}`, '_blank');
 };
 
-// Scroll animations
-const observer = new IntersectionObserver((entries) => {
-entries.forEach(e => {
-    if (e.isIntersecting) {
-    e.target.style.opacity = '1';
-    e.target.style.transform = 'translateY(0)';
-    }
-});
-}, { threshold: 0.1 });
+// ── Movimiento ──────────────────────────────────────────────────────────
 
-document.querySelectorAll('.service-card, .dest-card, .contact-item, .stat-item').forEach(el => {
-el.style.opacity = '0';
-el.style.transform = 'translateY(24px)';
-el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-observer.observe(el);
-});
+// Revelado al hacer scroll (la cuadrícula de servicios entra como un bloque:
+// sus tarjetas comparten fondo y bordes).
+initReveal(
+  '.stat-item, .section-tag, .section-title, .services-grid, .dest-card, ' +
+    '.highlight-inner, .partnership-card, .contact-item, .contact-wa-actions, .contact-form-card',
+);
+initImageFade();
+
+// La barra gana presencia al bajar. Solo se toca el DOM cuando cambia el estado.
+let navScrolled = false;
+function syncNavScrolled() {
+  const scrolled = window.scrollY > 24;
+  if (scrolled === navScrolled) return;
+  navScrolled = scrolled;
+  siteNav?.classList.toggle('is-scrolled', scrolled);
+}
+window.addEventListener('scroll', syncNavScrolled, { passive: true });
+syncNavScrolled();
+
+if ('IntersectionObserver' in window) {
+  // Enlace activo según la sección que cruza el centro de la pantalla.
+  const navLinks = new Map();
+  navMenu?.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const section = document.getElementById(link.getAttribute('href').slice(1));
+    if (section) navLinks.set(section, link);
+  });
+
+  let activeLink = null;
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const link = navLinks.get(entry.target);
+        if (entry.isIntersecting) {
+          activeLink?.classList.remove('is-active');
+          activeLink = link;
+          link.classList.add('is-active');
+        } else if (link === activeLink) {
+          link.classList.remove('is-active');
+          activeLink = null;
+        }
+      }
+    },
+    { rootMargin: '-50% 0px -50% 0px' },
+  );
+  navLinks.forEach((_, section) => spy.observe(section));
+
+  // Las animaciones infinitas del hero se pausan cuando no se ve.
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    new IntersectionObserver(([entry]) => {
+      hero.classList.toggle('is-offscreen', !entry.isIntersecting);
+    }).observe(hero);
+  }
+}
