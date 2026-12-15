@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rutas y Rumbos — Agencia de Viajes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta name="description" content="Viajes a tu medida por Colombia y el mundo. Cotiza vuelos, hospedaje y planes con Rutas y Rumbos, tu agencia en San Gil, Santander.">
+<link rel="preload" href="/fuentes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/olas-full-hd.webp" media="(min-aspect-ratio: 4/5)" as="image">
+<link rel="preload" href="/olas-movil-hd.webp" media="(aspect-ratio < 4/5)" as="image">
 <link rel="icon" type="image/x-icon" href="/logo-rutas-y-rumbos.png">
+<!-- Al volver a #destinos, habilitar la transición antes de cargar el CSS externo. -->
+<style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
 <!-- Transición entre páginas: espera a que el documento esté leído y enlaza la
      tarjeta del destino con el hero de su página (se expande al entrar y se
      recoge al volver). Va en línea para ejecutarse antes del primer pintado. -->
@@ -37,69 +41,69 @@
   });
 })();
 </script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <script type="module" src="script.js" defer></script>
 </head>
 <body>
 
 <nav class="site-nav" id="siteNav" aria-label="Principal">
-  <div class="nav-logo">
-    <a href="home">
-      <img src="/logo-rutas-y-rumbos.png" alt="Rutas y Rumbos">
-    </a>
-  </div>
+  <a class="nav-logo" href="#home" aria-label="Rutas y Rumbos, inicio">
+    <svg viewBox="222 282 575 308" width="64" height="34" aria-hidden="true">
+      <!-- Versión a una tinta de los tres pictogramas originales. -->
+      <filter id="tinta" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0"/>
+      </filter>
+      <image href="/logo-rutas-y-rumbos.png" width="1024" height="1024" filter="url(#tinta)"/>
+    </svg>
+    <span>Rutas y Rumbos</span>
+  </a>
   <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
-    <span class="nav-toggle-bar" aria-hidden="true"></span>
-    <span class="nav-toggle-bar" aria-hidden="true"></span>
-    <span class="nav-toggle-bar" aria-hidden="true"></span>
+    <span></span><span></span>
   </button>
   <ul class="nav-links" id="navMenu">
-    <li><a href="#servicios">Servicios</a></li>
     <li><a href="#destinos">Destinos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
     <li><a href="#nosotros">Nosotros</a></li>
     <li><a href="#satena">SATENA</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
-  <div class="nav-actions">
-  <button type="button" class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
-    Cotizar viaje
-  </button>
-  </div>
+  <a href="#contacto" class="nav-cta">Cotizar viaje
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+  </a>
 </nav>
 
-<section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="grid-bg"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-
-  <a href="https://maps.app.goo.gl/qCwbHCozmBjbBfPU9"
-    target="_blank" 
-    rel="noopener noreferrer"
-    class="hero-badge">
-    <span class="hero-badge-dot"></span>
-    San Gil, Santander · Colombia
-  </a>
-
-  <h1>
-    <span class="line-white">Tu próxima</span>
-    <span class="line-orange">aventura</span>
-    <span class="line-white">te espera.</span>
-  </h1>
-
-  <p class="hero-sub">
-    Diseñamos experiencias de viaje únicas e inolvidables. Desde destinos nacionales hasta los rincones más remotos del mundo.
-  </p>
-
-  <div class="hero-actions">
-    <button class="btn-primary" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
-      Planear mi viaje →
-    </button>
-    <a href="#servicios" class="btn-ghost">Ver servicios</a>
+<main>
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source media="(aspect-ratio < 4/5)" src="/olas-movil-hd.mp4" type="video/mp4">
+    <source src="/olas-full-hd.mp4" type="video/mp4">
+  </video>
+  <div class="hero-copy">
+    <a class="hero-kicker" href="https://maps.app.goo.gl/qCwbHCozmBjbBfPU9" target="_blank" rel="noopener noreferrer">
+      Agencia de viajes <span></span> San Gil, Colombia
+    </a>
+    <h1 id="hero-title">Tu próxima<br><em>aventura<span>.</span></em></h1>
+    <p class="hero-sub">Diseñamos viajes a tu medida por Colombia y el mundo. Tú eliges el rumbo, nosotros cuidamos cada detalle.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Planear mi viaje
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="#destinos" class="btn-ghost">Explorar destinos</a>
+    </div>
   </div>
-
-  <div class="scroll-indicator">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
+  <img class="postmark" src="/sello.svg" alt="" width="235" height="170">
+  <div class="hero-bottom">
+    <a href="#destinos" class="scroll-link">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 2v19M5 14l7 7 7-7"/></svg>
+      Descubre más
+    </a>
+    <button type="button" class="film-toggle" aria-label="Reproducir video de fondo" hidden>
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <path class="play" d="M11 9v10l8-5z" fill="currentColor"/>
+        <path class="pause" d="M11.5 10v8m5-8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
   </div>
 </section>
 
@@ -109,7 +113,7 @@
     <div class="stat-label">Años de experiencia</div>
   </div>
   <div class="stat-item">
-    <div class="stat-num">5K+</div>
+    <div class="stat-num">5.000+</div>
     <div class="stat-label">Viajeros felices</div>
   </div>
   <div class="stat-item">
@@ -122,48 +126,9 @@
   </div>
 </div>
 
-<section class="section" id="servicios">
-  <div class="section-tag">Servicios</div>
-  <h2 class="section-title">Todo lo que necesitas para <em>viajar sin preocupaciones</em></h2>
-
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-plane"></i></div> <h3>Tiquetes Aéreos</h3>
-      <p>Nacionales e internacionales. Encontramos las mejores tarifas y conexiones para tu destino soñado.</p>
-      <div class="service-arrow">↗</div>
-    </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-hotel"></i></div> <h3>Hoteles y Hospedaje</h3>
-      <p>Desde hostales boutique hasta resorts de lujo. Seleccionamos el alojamiento perfecto para cada viajero.</p>
-      <div class="service-arrow">↗</div>
-    </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-suitcase"></i></div> <h3>Paquetes Todo Incluido</h3>
-      <p>Planes completos con tiquetes, hotel, traslados y experiencias. Solo empaca tu maleta.</p>
-      <div class="service-arrow">↗</div>
-    </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-ship"></i></div> <h3>Cruceros</h3>
-      <p>Recorre el Caribe, el Mediterráneo y el mundo a bordo de los mejores cruceros del mercado.</p>
-      <div class="service-arrow">↗</div>
-    </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-bus"></i></div>
-      <h3>Salidas Especiales y Grupales</h3>
-      <p>Viaja en nuestras salidas organizadas desde San Gil hacia diferentes destinos nacionales. Transporte cómodo, acompañamiento y experiencias pensadas para disfrutar en grupo.</p>
-      <div class="service-arrow">↗</div>
-    </div>
-    <div class="service-card">
-      <div class="service-icon"><i class="fas fa-id-card"></i></div> <h3>Asistencia y Seguros</h3>
-      <p>Tramitamos seguros de viaje, visas y toda la documentación que necesitas para tu tranquilidad.</p>
-      <div class="service-arrow">↗</div>
-    </div>
-  </div>
-</section>
-
 <section class="destinations" id="destinos">
   <div class="section-tag">Destinos</div>
-  <h2 class="section-title">Descubre los <em>mejores destinos</em> del mundo</h2>
+  <h2 class="section-title">Elige tu <em>próximo rumbo.</em></h2>
 
   <div class="dest-grid">
     <a class="dest-card dest-card-1" href="/destinos/punta-cana/" aria-label="Explorar Punta Cana, República Dominicana">
@@ -173,7 +138,7 @@
           <div class="dest-name">Punta Cana</div>
           <div class="dest-region">República Dominicana</div>
         </div>
-        <span class="dest-explore" aria-hidden="true">Explorar ↗</span>
+        <span class="dest-explore" aria-hidden="true">↗</span>
       </div>
     </a>
 
@@ -184,7 +149,7 @@
           <div class="dest-name">Europa</div>
           <div class="dest-region">Internacionales</div>
         </div>
-        <span class="dest-explore" aria-hidden="true">Explorar ↗</span>
+        <span class="dest-explore" aria-hidden="true">↗</span>
       </div>
     </a>
 
@@ -195,7 +160,7 @@
           <div class="dest-name">Cartagena</div>
           <div class="dest-region">Costa Caribe</div>
         </div>
-        <span class="dest-explore" aria-hidden="true">Explorar ↗</span>
+        <span class="dest-explore" aria-hidden="true">↗</span>
       </div>
     </a>
 
@@ -206,7 +171,7 @@
           <div class="dest-name">San Andrés & Providencia</div>
           <div class="dest-region">Caribe Colombiano</div>
         </div>
-        <span class="dest-explore" aria-hidden="true">Explorar ↗</span>
+        <span class="dest-explore" aria-hidden="true">↗</span>
       </div>
     </a>
 
@@ -217,19 +182,52 @@
           <div class="dest-name">México</div>
           <div class="dest-region">Historia y Espiritualidad</div>
         </div>
-        <span class="dest-explore" aria-hidden="true">Explorar ↗</span>
+        <span class="dest-explore" aria-hidden="true">↗</span>
       </div>
     </a>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="section-tag">Servicios</div>
+  <h2 class="section-title">Todo para <em>tu viaje.</em></h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-plane"></i></div> <h3>Tiquetes aéreos</h3>
+      <p>Nacionales e internacionales. Encontramos las mejores tarifas y conexiones para tu destino soñado.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-hotel"></i></div> <h3>Hoteles y hospedaje</h3>
+      <p>Desde hostales boutique hasta resorts de lujo. Seleccionamos el alojamiento perfecto para cada viajero.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-suitcase"></i></div> <h3>Paquetes todo incluido</h3>
+      <p>Planes completos con tiquetes, hotel, traslados y experiencias. Solo empaca tu maleta.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-ship"></i></div> <h3>Cruceros</h3>
+      <p>Recorre el Caribe, el Mediterráneo y el mundo a bordo de los mejores cruceros del mercado.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-bus"></i></div>
+      <h3>Salidas en grupo</h3>
+      <p>Salidas desde San Gil para conocer Colombia en grupo, con transporte y acompañamiento.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-id-card"></i></div> <h3>Asistencia y seguros</h3>
+      <p>Tramitamos seguros de viaje, visas y toda la documentación que necesitas para tu tranquilidad.</p>
+    </div>
   </div>
 </section>
 
 <div class="highlight-section" id="nosotros">
   <div class="highlight-inner">
     <div class="highlight-logo">
-      <img src="/logo-rutas-y-rumbos.png" alt="Rutas y Rumbos">
+      <img src="/sello.svg" width="235" height="170" alt="">
     </div>
     <div class="highlight-text">
-      <h2>Más de 20 años haciendo <em style="color:var(--orange);">sueños realidad</em></h2>
+      <h2>Más de 20 años <em>viajando contigo.</em></h2>
       <p>Somos una agencia de viajes con sede en San Gil, Santander. Conocemos Colombia y el mundo, y ponemos esa experiencia a tu servicio para crear itinerarios únicos, seguros y memorables.</p>
       <div class="highlight-features">
         <div class="highlight-feat"><span class="feat-dot"></span> Asesoría personalizada sin costo</div>
@@ -245,9 +243,9 @@
   <div class="partnership-card">
     <div class="partnership-content">
       <div class="partnership-badge">Agencia Oficial</div>
-      <h2 class="partnership-title">Agencia Comercial <span>SATENA</span> en San Gil</h2>
+      <h2 class="partnership-title">Vuela con <em>SATENA.</em></h2>
       <p class="partnership-text">
-        Como representantes oficiales de la aerolínea de los colombianos, facilitamos la compra de tus tiquetes y cambios con atención presencial y directa. Vuela a las regiones más hermosas de Colombia con el respaldo de los expertos.
+        Somos agencia comercial de SATENA en San Gil. Te ayudamos a comprar tus tiquetes y a gestionar cambios directamente en nuestra oficina.
       </p>
       <div class="partnership-features">
         <div class="p-feat"><i class="fas fa-check-circle"></i> Emisión inmediata de tiquetes</div>
@@ -255,21 +253,21 @@
         <div class="p-feat"><i class="fas fa-check-circle"></i> Tarifas oficiales sin intermediarios</div>
       </div>
     </div>
-      <div class="partnership-logo-container">
-        <img src="/logo-satena-oscuro.png" alt="Logo SATENA" class="partnership-logo">
-      </div>
+    <div class="partnership-logo-container">
+      <img src="/logo-satena-oscuro.png" alt="Logo SATENA" class="partnership-logo">
+    </div>
   </div>
 </section>
 
 <section class="contact" id="contacto">
   <div class="section-tag">Contacto</div>
-  <h2 class="section-title">Estamos listos para <em>planear tu próximo viaje</em></h2>
+  <h2 class="section-title">Planeemos <em>tu viaje.</em></h2>
 
   <div class="contact-grid">
     <div class="contact-info">
       <div class="contact-item">
         <div class="contact-icon"><i class="fas fa-phone"></i></div> <div class="contact-detail">
-          <div class="contact-label">WhatsApp & Llamadas</div>
+          <div class="contact-label">WhatsApp y llamadas</div>
           <div class="contact-value">
             <a href="tel:3107777106">310 777 7106</a><br>
             <a href="tel:3204920149">320 492 0149</a>
@@ -278,7 +276,7 @@
       </div>
       <div class="contact-item">
         <div class="contact-icon"><i class="fas fa-envelope"></i></div> <div class="contact-detail">
-          <div class="contact-label">Correo Electrónico</div>
+          <div class="contact-label">Correo electrónico</div>
           <div class="contact-value">
             <a href="mailto:rutasyrumbos2004@hotmail.com">rutasyrumbos2004@hotmail.com</a>
           </div>
@@ -292,7 +290,7 @@
       </div>
       <div class="contact-item">
         <div class="contact-icon"><i class="fas fa-clock"></i></div> <div class="contact-detail">
-          <div class="contact-label">Horario de Atención</div>
+          <div class="contact-label">Horario de atención</div>
           <div class="contact-value">Lun – Sáb: 8:00 am – 6:00 pm</div>
         </div>
       </div>
@@ -307,22 +305,24 @@
       </div>
     </div>
 
-    <div class="contact-form-card">
+    <form class="contact-form-card">
       <h3>Cotiza tu viaje gratis</h3>
       <div class="form-group">
-        <label class="form-label">Nombre completo</label>
-        <input class="form-input" type="text" placeholder="Tu nombre">
+        <label class="form-label" for="nombre">Nombre completo</label>
+        <input id="nombre" class="form-input" type="text" placeholder="Tu nombre">
       </div>
       <div class="form-group">
-        <label class="form-label">Teléfono / WhatsApp</label>
-        <input class="form-input" type="tel" placeholder="+57 300 000 0000">
+        <label class="form-label" for="teléfono">Teléfono / WhatsApp</label>
+        <input id="teléfono" class="form-input" type="tel" placeholder="+57 300 000 0000">
       </div>
       <div class="form-group">
-        <label class="form-label">Destino de interés</label>
-        <select class="form-select">
+        <label class="form-label" for="destino">Destino de interés</label>
+        <select id="destino" class="form-select">
           <option value="">Seleccionar destino...</option>
           <option>San Andrés & Providencia</option>
           <option>Cartagena</option>
+          <option>Punta Cana</option>
+          <option>México</option>
           <option>Medellín</option>
           <option>Europa</option>
           <option>Cancún / Miami</option>
@@ -331,13 +331,15 @@
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">Mensaje</label>
-        <textarea class="form-textarea" placeholder="Cuéntanos tus planes, fechas, número de viajeros..."></textarea>
+        <label class="form-label" for="mensaje">Mensaje</label>
+        <textarea id="mensaje" class="form-textarea" placeholder="Cuéntanos tus planes, fechas, número de viajeros..."></textarea>
       </div>
-      <button class="form-submit" onclick="sendWhatsApp()">Enviar por WhatsApp →</button>
-    </div>
+      <button class="form-submit" type="submit">Continuar en WhatsApp →</button>
+    </form>
   </div>
 </section>
+
+</main>
 
 <footer id="pie">
   <div class="footer-brand">
@@ -346,7 +348,7 @@
       <i class="fab fa-github"></i>
     </a>
   </div>
-  <p class="footer-copy">© 2024 Rutas y Rumbos Agencia de Viajes · San Gil, Santander</p>
+  <p class="footer-copy">© Rutas y Rumbos · Agencia de viajes · San Gil, Santander</p>
   <div class="footer-links">
     <a href="tel:3107777106">310 777 7106</a>
     <a href="mailto:rutasyrumbos2004@hotmail.com">Correo</a>

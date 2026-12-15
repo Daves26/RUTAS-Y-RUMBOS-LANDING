@@ -16,3 +16,33 @@
 @import './styles/footer.css';
 @import './styles/utilities.css';
 @import './styles/motion.css';
+
+/* Tipografía y paleta de la portada. Las fichas tienen su propia hoja. */
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fuentes/dm-sans.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-display: swap;
+  src: url('/fuentes/instrument-serif-italic.woff2') format('woff2');
+}
+
+:root {
+  --gutter: max(5.4vw, (100vw - 1680px) / 2);
+  --ink: #0c3439;
+  --orange: #ff691a;
+  --sand: #faf9f5;
+  --serif: 'Instrument Serif', Georgia, serif;
+}
+
+@media (max-width: 600px) {
+  :root { --gutter: 6vw; }
+}
+
+body { background: var(--sand); color: var(--ink); }
+:focus-visible { outline: 3px solid #ffa160; outline-offset: 6px; }

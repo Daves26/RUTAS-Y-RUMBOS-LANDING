@@ -18,9 +18,8 @@ Objetivos principales:
 |------|------------|
 | Empaquetado y dev server | [Vite](https://vitejs.dev/) 8.x |
 | Lenguaje | HTML5, CSS3, JavaScript (ES modules), sin framework de UI |
-| Fuentes | Google Fonts: **DM Sans**, **Syne** |
+| Fuentes | La portada sirve **DM Sans** e **Instrument Serif** desde `public/fuentes/`, junto a sus licencias OFL. Las fichas usan **DM Sans** y **Syne** de Google Fonts. |
 | Iconos | [Font Awesome 6](https://fontawesome.com/) (CDN) |
-| Almacenamiento local | `localStorage` (tema claro/oscuro y preferencia de cursor) |
 
 No hay backend ni base de datos: es un sitio estático generado o servido por Vite.
 
@@ -32,15 +31,15 @@ No hay backend ni base de datos: es un sitio estático generado o servido por Vi
 Rutas y Rumbos Landing/
 ├── index.html          # Landing: secciones y contenido principal
 ├── destinos/           # Fichas estáticas: un index.html por destino
-├── destination.js      # Tema compartido en las fichas
+├── destination.js      # Animaciones de las fichas
 ├── vite.config.mjs     # Entradas HTML para el build multipágina
-├── script.js           # Punto de entrada JS (importa estilos; interactividad)
+├── script.js           # Navegación, video, animaciones y formulario
+├── public/             # Imágenes, video, fuentes y licencias
 ├── style.css           # Entrada CSS: @import de módulos en styles/
 ├── styles/             # Hojas por bloque (orden de carga definido en style.css)
 │   ├── tokens.css      # Variables de diseño
 │   ├── base.css
 │   ├── animations.css
-│   ├── cursor.css
 │   ├── nav.css
 │   ├── hero.css
 │   ├── stats.css
@@ -64,30 +63,39 @@ Rutas y Rumbos Landing/
 
 ## Secciones de la landing (`index.html`)
 
-1. **Navegación** — Enlaces ancla: Servicios, Destinos, Nosotros, SATENA, Contacto; CTA “Cotizar viaje”; alternancia de tema.
-2. **Hero (`#home`)** — Mensaje principal, ubicación (Google Maps), CTAs.
+1. **Navegación** — Accesos a las secciones y botón «Cotizar viaje».
+2. **Portada (`#home`)** — Video de playa en bucle, ubicación y enlaces para planear un viaje o explorar destinos.
 3. **Franja de estadísticas** — Cifras de experiencia, viajeros, destinos, atención.
-4. **Servicios (`#servicios`)** — Tarjetas de servicios (aéreos, hotel, paquetes, cruceros, grupales, seguros/visas).
-5. **Destinos (`#destinos`)** — Grid visual que enlaza a las fichas de Punta Cana, Europa, Cartagena, San Andrés y Providencia, y México.
+4. **Destinos (`#destinos`)** — Galería con enlaces a las fichas de Punta Cana, Europa, Cartagena, San Andrés y Providencia, y México.
+5. **Servicios (`#servicios`)** — Tarjetas de servicios (aéreos, hotel, paquetes, cruceros, grupales, seguros/visas).
 6. **Nosotros (`#nosotros`)** — Historia y propuesta de valor.
 7. **SATENA (`#satena`)** — Bloque de alianza / agencia oficial.
-8. **Contacto (`#contacto`)** — Datos, enlaces WhatsApp y formulario que dispara `sendWhatsApp()` en `script.js`.
-9. **Footer** — Marca, copyright, enlaces rápidos, opción para desactivar el cursor personalizado.
+8. **Contacto (`#contacto`)** — Datos, enlaces y formulario para cotizar por WhatsApp.
+9. **Pie de página** — Marca, copyright y enlaces rápidos.
 
 ---
 
 ## Comportamiento destacado (`script.js`)
 
 - Menú móvil accesible (ARIA, Escape, cierre al redimensionar).
-- Cursor personalizado en escritorio (con opción de cursor estándar y persistencia).
-- Scroll suave al inicio desde el logo.
-- **Movimiento** (`motion.js` + `styles/motion.css`): revelado al hacer scroll con IntersectionObserver, fundido de imágenes diferidas y transiciones entre páginas con View Transitions (la tarjeta del destino se expande en el hero de su página). Solo se animan `opacity`, `transform` y `translate`; se respeta `prefers-reduced-motion`.
-- **Tema:** clase `light` en `<html>`, preferencia guardada y sincronización opcional con `prefers-color-scheme`.
-- **Formulario → WhatsApp:** construye el texto y abre `wa.me` con el número configurado.
+- El video se pausa cuando la portada sale de la pantalla o se oculta la pestaña. Si la persona lo pausa con el botón, permanece en pausa al volver o girar el dispositivo.
+- El botón muestra un icono de 28 px y tiene una superficie interactiva de 44 × 44 px.
+- Con movimiento reducido o ahorro de datos detectado, se muestra el fotograma WebP hasta que la persona inicia la reproducción.
+- `motion.js` y `styles/motion.css` gestionan las animaciones de entrada y las transiciones a las fichas.
+- El formulario abre un borrador en WhatsApp para que la persona decida si lo envía.
+
+### Video de portada
+
+El video parte de una [toma aérea de Ruvim M](https://www.pexels.com/video/top-view-of-beach-waves-crashing-on-seashore-4183071/) con [licencia de Pexels](https://www.pexels.com/license/). Los archivos están en `public/`. Para sustituir la toma, actualiza cada MP4 y el WebP del mismo nombre.
+
+| Relación ancho/alto de pantalla | Video | Resolución |
+| --- | --- | --- |
+| Desde 4/5 | `olas-full-hd.mp4` | 1920 × 1080 |
+| Inferior a 4/5 | `olas-movil-hd.mp4` | 960 × 1440 |
 
 ### Fichas de destinos
 
-- Cada ficha está en `destinos/<slug>/index.html`: el contenido (hoteles, aerolíneas, experiencias y texto de WhatsApp) se edita directamente en ese archivo. `styles/destination-detail.css` y `destination.js` comparten diseño y preferencia de tema con la landing.
+- Cada ficha está en `destinos/<slug>/index.html`. Los hoteles, aerolíneas, experiencias y textos de WhatsApp se editan directamente en ese archivo. Las fichas comparten `styles/destination-detail.css` y `destination.js`.
 - Los nombres de hoteles y aerolíneas son **referencias editoriales**, no un ranking ni garantía de rutas, tarifas o disponibilidad. Confirmar la oferta vigente antes de ofrecerla a un cliente. Europa y México muestran ejemplos ubicados por ciudad o zona; los alojamientos de la ficha de San Andrés están en San Andrés, no en Providencia.
 - Al agregar un destino nuevo, crear su `destinos/<slug>/index.html`, añadir el enlace en `index.html` y agregar el slug al arreglo de `vite.config.mjs`. `npm run build` genera los HTML bajo `dist/destinos/`; el alojamiento estático debe servir `index.html` al abrir las rutas con barra final.
 

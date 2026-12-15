@@ -25,11 +25,8 @@ img.img-ready {
 }
 
 /* ── Transiciones entre páginas (View Transitions entre documentos) ── */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
+/* Cada HTML declara @view-transition en el head para activar la transición
+   antes de que se descarguen las hojas de estilo. */
 
 @keyframes vt-fade-out {
   to {
