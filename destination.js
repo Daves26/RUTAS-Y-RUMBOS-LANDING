@@ -10,7 +10,7 @@ initReveal(
 // Si la ficha se abrió desde la portada, restaura esa visita como el botón
 // Atrás. Un acceso directo, otra pestaña o un navegador sin Navigation API
 // conservan el enlace normal a #destinos.
-document.querySelectorAll('.detail-logo, .detail-back').forEach((link) => {
+document.querySelectorAll('.detail-back').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
