@@ -105,40 +105,42 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
   container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 650px;
-  margin-top: 30px;
+  gap: 0.4375rem;
+  max-width: 23.5rem;
+  margin-top: 1.125rem;
   list-style: none;
 }
 .airline-card {
   display: grid;
   place-items: center;
   position: relative;
-  min-height: 74px;
-  padding: 10px 14px;
-  border-radius: 14px;
+  min-height: 2.5rem;
+  padding: 0.375rem;
+  border-radius: 0.5rem;
   background-color: var(--airline-color, #1f2937);
   color: #fff;
   text-align: center;
+  font-size: 0.8125rem;
   font-weight: 700;
+  line-height: 1.25;
   overflow-wrap: anywhere;
   isolation: isolate;
 }
-.airline-card--avianca { --airline-color: #e50000; --logo-width: 110px; }
-.airline-card--latam { --airline-color: #1b0088; --logo-width: 113px; }
-.airline-card--jetsmart { --airline-color: #153e69; --logo-width: 117px; }
-.airline-card--iberia { --airline-color: #d7192d; --logo-width: 120px; }
+.airline-card--avianca { --airline-color: #e50000; --logo-width: 5rem; }
+.airline-card--latam { --airline-color: #1b0088; --logo-width: 5.375rem; }
+.airline-card--jetsmart { --airline-color: #153e69; --logo-width: 5.5rem; }
+.airline-card--iberia { --airline-color: #d7192d; --logo-width: 5.5rem; }
 .airline-card--air-france { --airline-color: #051039; }
-.airline-card--copa { --airline-color: #0032a0; --logo-width: 138px; }
-.airline-card--arajet { --airline-color: #4c2875; --logo-width: 111px; }
+.airline-card--copa { --airline-color: #0032a0; --logo-width: 6.125rem; }
+.airline-card--arajet { --airline-color: #4c2875; --logo-width: 5rem; }
 .airline-card--aeromexico { --airline-color: #040c3e; }
 .airline-card img { display: none; }
 @media screen and (forced-colors: none) {
   .airline-card img:not([data-placeholder-applied]) {
     display: block;
     width: 100%;
-    max-width: var(--logo-width, 152px);
-    height: 48px;
+    max-width: var(--logo-width, 6.75rem);
+    height: 1.625rem;
     object-fit: contain;
     filter: brightness(0) invert(1);
   }
@@ -156,8 +158,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
     white-space: nowrap;
   }
 }
-@container (width < 455px) {
-  .airline-card { grid-column: 1 / -1; min-height: 56px; padding-block: 4px; }
+/* No se reduce el logo indefinidamente en columnas estrechas. */
+@container (width < 17.5rem) {
+  .airline-card { grid-column: 1 / -1; }
 }
 @media print {
   .airline-card { background: transparent; border: 1px solid; color: #111; }
