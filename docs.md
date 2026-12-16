@@ -18,7 +18,7 @@ Objetivos principales:
 |------|------------|
 | Empaquetado y dev server | [Vite](https://vitejs.dev/) 8.x |
 | Lenguaje | HTML5, CSS3, JavaScript (ES modules), sin framework de UI |
-| Fuentes | Las seis páginas comparten **DM Sans**. La portada usa además **Instrument Serif** y las fichas [**Syne** (latín)](https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9A.woff2). Se sirven desde `public/fuentes/` con sus licencias OFL. |
+| Fuentes | Las seis páginas comparten **DM Sans** e **Instrument Serif** cursiva. Se sirven desde `public/fuentes/` con sus licencias OFL. |
 | Iconos | `public/iconos.svg`: los 13 iconos utilizados de [Font Awesome Free 6.0.0](https://github.com/FortAwesome/Font-Awesome/tree/6.0.0/svgs), de Fonticons, Inc., agrupados sin modificar los trazados ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). |
 
 No hay backend ni base de datos: es un sitio estático generado o servido por Vite.
