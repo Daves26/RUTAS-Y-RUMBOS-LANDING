@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rutas y Rumbos — Agencia de Viajes</title>
 <meta name="description" content="Viajes a tu medida por Colombia y el mundo. Cotiza vuelos, hospedaje y planes con Rutas y Rumbos, tu agencia en San Gil, Santander.">
+<meta property="og:title" content="Rutas y Rumbos | Agencia de viajes en San Gil">
+<meta property="og:description" content="Explora destinos en Colombia y el mundo. Cotiza vuelos, hoteles y planes a tu medida por WhatsApp.">
+<meta property="og:image" content="%PUBLIC_ORIGIN%/destino-punta-cana.jpg">
+<meta property="og:image:alt" content="Playa en Punta Cana">
 <link rel="preload" href="/fuentes/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fuentes/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/olas-full-hd.webp" media="(min-aspect-ratio: 4/5)" as="image">
 <link rel="preload" href="/olas-movil-hd.webp" media="(aspect-ratio < 4/5)" as="image">
-<link rel="icon" type="image/x-icon" href="/logo-rutas-y-rumbos.png">
+<link rel="icon" type="image/png" href="/logo-rutas-y-rumbos.png">
 <!-- Al volver a #destinos, habilitar la transición antes de cargar el CSS externo. -->
 <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
 <!-- Transición entre páginas: espera a que el documento esté leído y enlaza la
@@ -46,6 +50,7 @@
 <script type="module" src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <nav class="site-nav" id="siteNav" aria-label="Principal">
   <a class="nav-logo" href="#home" aria-label="Rutas y Rumbos, inicio">
@@ -73,8 +78,8 @@
   </a>
 </nav>
 
-<main>
-<section class="hero" id="home" aria-labelledby="hero-title">
+<main id="contenido" tabindex="-1">
+<section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title">
   <video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
     <source media="(aspect-ratio < 4/5)" src="/olas-movil-hd.mp4" type="video/mp4">
     <source src="/olas-full-hd.mp4" type="video/mp4">
@@ -126,7 +131,7 @@
   </div>
 </div>
 
-<section class="destinations" id="destinos">
+<section class="destinations" id="destinos" tabindex="-1">
   <div class="section-tag">Destinos</div>
   <h2 class="section-title">Elige tu <em>próximo rumbo.</em></h2>
 
@@ -188,7 +193,7 @@
   </div>
 </section>
 
-<section class="section" id="servicios">
+<section class="section" id="servicios" tabindex="-1">
   <div class="section-tag">Servicios</div>
   <h2 class="section-title">Todo para <em>tu viaje.</em></h2>
 
@@ -221,7 +226,7 @@
   </div>
 </section>
 
-<div class="highlight-section" id="nosotros">
+<div class="highlight-section" id="nosotros" tabindex="-1">
   <div class="highlight-inner">
     <div class="highlight-logo">
       <img src="/sello.svg" width="235" height="170" alt="">
@@ -239,7 +244,7 @@
   </div>
 </div>
 
-<section class="partnership-section" id="satena">
+<section class="partnership-section" id="satena" tabindex="-1">
   <div class="partnership-card">
     <div class="partnership-content">
       <div class="partnership-badge">Agencia Oficial</div>
@@ -259,11 +264,61 @@
   </div>
 </section>
 
-<section class="contact" id="contacto">
+<section class="contact" id="contacto" tabindex="-1">
   <div class="section-tag">Contacto</div>
   <h2 class="section-title">Planeemos <em>tu viaje.</em></h2>
 
   <div class="contact-grid">
+    <form class="contact-form-card" aria-labelledby="cotizacion" hidden>
+      <h3 id="cotizacion">Cotiza tu viaje gratis</h3>
+      <p class="form-hint" id="ayuda-destino">Elige un destino o cuéntanos tu idea en el mensaje. Los demás datos son opcionales.</p>
+      <div class="form-group">
+        <label class="form-label" for="destino">Destino de interés</label>
+        <select id="destino" name="destino" class="form-select" aria-describedby="ayuda-destino">
+          <option value="">Por definir</option>
+          <option>San Andrés &amp; Providencia</option>
+          <option>Cartagena</option>
+          <option>Punta Cana</option>
+          <option>México</option>
+          <option>Medellín</option>
+          <option>Europa</option>
+          <option>Cancún</option>
+          <option>Miami</option>
+          <option>Cruceros</option>
+          <option value="otro">Otro destino</option>
+        </select>
+      </div>
+      <div class="quote-dates">
+        <div class="form-group">
+          <label class="form-label" for="salida">Salida</label>
+          <input id="salida" name="salida" class="form-input" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regreso">Regreso</label>
+          <input id="regreso" name="regreso" class="form-input" type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="viajeros">Número de viajeros</label>
+        <input id="viajeros" name="viajeros" class="form-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 2">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" class="form-textarea" maxlength="600" placeholder="Otro destino, ciudad de salida, fechas flexibles o tipo de viaje…"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" class="form-input" type="text" autocomplete="name" maxlength="80" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="telefono">Teléfono de contacto</label>
+        <input id="telefono" name="telefono" class="form-input" type="tel" autocomplete="tel" maxlength="30" placeholder="+57 300 000 0000">
+      </div>
+      <p class="form-hint">Se abrirá un borrador en WhatsApp. Tú decides si lo envías.</p>
+      <button class="form-submit" type="submit">Continuar en WhatsApp →</button>
+      <p class="form-fallback" role="status" hidden>¿No se abrió? <a rel="noreferrer">Abrir el borrador en esta pestaña</a></p>
+    </form>
+
     <div class="contact-info">
       <div class="contact-item">
         <div class="contact-icon"><i class="fas fa-phone"></i></div> <div class="contact-detail">
@@ -304,38 +359,6 @@
         </a>
       </div>
     </div>
-
-    <form class="contact-form-card">
-      <h3>Cotiza tu viaje gratis</h3>
-      <div class="form-group">
-        <label class="form-label" for="nombre">Nombre completo</label>
-        <input id="nombre" class="form-input" type="text" placeholder="Tu nombre">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="teléfono">Teléfono / WhatsApp</label>
-        <input id="teléfono" class="form-input" type="tel" placeholder="+57 300 000 0000">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="destino">Destino de interés</label>
-        <select id="destino" class="form-select">
-          <option value="">Seleccionar destino...</option>
-          <option>San Andrés & Providencia</option>
-          <option>Cartagena</option>
-          <option>Punta Cana</option>
-          <option>México</option>
-          <option>Medellín</option>
-          <option>Europa</option>
-          <option>Cancún / Miami</option>
-          <option>Cruceros</option>
-          <option>Otro destino</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="mensaje">Mensaje</label>
-        <textarea id="mensaje" class="form-textarea" placeholder="Cuéntanos tus planes, fechas, número de viajeros..."></textarea>
-      </div>
-      <button class="form-submit" type="submit">Continuar en WhatsApp →</button>
-    </form>
   </div>
 </section>
 

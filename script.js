@@ -1,4 +1,5 @@
 import './image-fallback.js';
+import { initQuote } from './cotizador.mjs';
 import { initReveal, initImageFade } from './motion.js';
 
 // Menú móvil (panel accesible)
@@ -12,8 +13,9 @@ function setNavOpen(open) {
   navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   document.body.classList.toggle('nav-open', open);
-  document.querySelector('main').inert = open;
-  document.querySelector('footer').inert = open;
+  document.querySelectorAll('.skip-link, main, footer').forEach((el) => {
+    el.inert = open;
+  });
 }
 
 navToggle?.addEventListener('click', () => {
@@ -24,27 +26,24 @@ siteNav?.querySelectorAll('a[href^="#"]').forEach((a) => {
   a.addEventListener('click', () => setNavOpen(false));
 });
 
-window.addEventListener('resize', () => {
-  if (window.innerWidth >= 981) setNavOpen(false);
+function dismissMenu() {
+  if (!siteNav?.classList.contains('nav-open')) return;
+  setNavOpen(false);
+  navToggle.focus({ preventScroll: true });
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') dismissMenu();
+});
+document.addEventListener('click', (event) => {
+  if (!siteNav?.contains(event.target)) dismissMenu();
+});
+window.addEventListener('hashchange', () => setNavOpen(false));
+matchMedia('(max-width: 980px)').addEventListener('change', (event) => {
+  if (!event.matches) setNavOpen(false);
 });
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && siteNav.classList.contains('nav-open')) {
-    setNavOpen(false);
-    navToggle.focus();
-  }
-});
-
-// El formulario abre un borrador. La persona decide si lo envía.
-document.querySelector('.contact-form-card').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const name = document.querySelector('.form-input[type="text"]').value || 'Cliente';
-  const phone = document.querySelector('.form-input[type="tel"]').value || '';
-  const dest = document.querySelector('.form-select').value || 'por definir';
-  const msg = document.querySelector('.form-textarea').value || '';
-  const text = `Hola! Soy ${name}${phone ? ` (${phone})` : ''}. Estoy interesado en viajar a: ${dest}. ${msg}`;
-  window.open(`https://wa.me/573107777106?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-});
+initQuote(document.querySelector('.contact-form-card'));
 
 // ── Movimiento ──────────────────────────────────────────────────────────
 
@@ -80,11 +79,11 @@ if ('IntersectionObserver' in window) {
       for (const entry of entries) {
         const link = navLinks.get(entry.target);
         if (entry.isIntersecting) {
-          activeLink?.classList.remove('is-active');
+          activeLink?.removeAttribute('aria-current');
           activeLink = link;
-          link.classList.add('is-active');
+          link.setAttribute('aria-current', 'location');
         } else if (link === activeLink) {
-          link.classList.remove('is-active');
+          link.removeAttribute('aria-current');
           activeLink = null;
         }
       }

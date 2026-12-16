@@ -101,7 +101,7 @@ El video parte de una [toma aérea de Ruvim M](https://www.pexels.com/video/top-
 
 #### Fotografías de hoteles
 
-Cada tarjeta ya apunta a un archivo WebP transparente válido en `public/hoteles/`. Para mostrar una foto, reemplazar **el archivo correspondiente, conservando su nombre**: el HTML y los estilos ya están conectados. Mientras tanto, el fondo de la tarjeta indica «Foto próximamente». Si una imagen falta o no se puede leer, `image-fallback.js` muestra un SVG local distinto para hoteles, destinos o marcas, tanto en la landing como en las fichas. Usar fotos del hotel exacto con permiso para publicarlas en la web de la agencia. Una foto pública en la web del hotel o en otra agencia no equivale a una licencia de reutilización. Por ejemplo, el [Media Kit de Decameron para agencias](https://travelagents.decameron.com/es/agy-co-media-kit) requiere acceso, mientras que su [contrato de uso del sitio](https://travelagents.decameron.com/es/agy-co-contrato-de-informacion-y-uso-del-sitio) prohíbe copiar sus imágenes sin consentimiento previo por escrito.
+Cada tarjeta apunta a un WebP en `public/hoteles/`. Para actualizar la imagen, reemplazar el archivo correspondiente y conservar su nombre. Si una imagen falta o no se puede leer, `image-fallback.js` muestra un SVG local distinto para hoteles, destinos o marcas, tanto en la landing como en las fichas. Usar fotos del hotel exacto con permiso para publicarlas en la web de la agencia. Una foto pública en la web del hotel o en otra agencia no equivale a una licencia de reutilización. Por ejemplo, el [Media Kit de Decameron para agencias](https://travelagents.decameron.com/es/agy-co-media-kit) requiere acceso, mientras que su [contrato de uso del sitio](https://travelagents.decameron.com/es/agy-co-contrato-de-informacion-y-uso-del-sitio) prohíbe copiar sus imágenes sin consentimiento previo por escrito.
 
 Cuando se obtenga una foto autorizada, guardar el original y la constancia de permiso fuera del repositorio; reemplazar su WebP por una copia optimizada (idealmente 720 × 450 px, o una imagen horizontal de proporción similar). `loading="lazy"` y el recorte `object-fit: cover` ya están configurados. Las imágenes son decorativas porque el nombre de cada hotel aparece inmediatamente debajo; no hay que editar el texto alternativo al reemplazarlas.
 
@@ -119,11 +119,26 @@ Confirmar la propiedad exacta antes de añadir las fotos: Hotel Cartagena Premiu
 
 ## Scripts npm
 
+Antes del primer uso, ejecutar `npm ci` desde la raíz con Node.js 22.12 o posterior.
+
 | Comando | Descripción |
 |---------|-------------|
 | `npm run dev` | Servidor de desarrollo (Vite). |
+| `npm test` | Pruebas de validación y generación del enlace del cotizador con datos ficticios, sin abrir WhatsApp ni enviar mensajes. |
 | `npm run build` | Compilación estática en `dist/`. |
 | `npm run preview` | Previsualiza el build localmente. |
+
+---
+
+## Metadatos para compartir
+
+La portada y las fichas definen título, descripción, imagen y texto alternativo para compartir sus enlaces. El build genera la URL canónica de cada página y vuelve absoluta la URL de la imagen si tiene un dominio de producción:
+
+- En Vercel toma `VERCEL_PROJECT_PRODUCTION_URL` cuando la plataforma expone esa variable.
+- Para fijar el dominio canónico, configura `RUTAS_SITE_URL` en el entorno del build. Usa el origen HTTPS del sitio (por ejemplo, `https://agencia.example`), sin rutas ni parámetros. Tiene prioridad sobre la variable de Vercel.
+- Sin dominio configurado, el build local sigue funcionando: no genera URL canónica ni `og:url` y deja las imágenes sociales con rutas relativas.
+
+Después de desplegar, comprueba que tanto la página como la imagen de cada vista previa respondan en el dominio publicado.
 
 ---
 

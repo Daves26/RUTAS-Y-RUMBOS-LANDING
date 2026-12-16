@@ -15,6 +15,13 @@
     translate 0.75s var(--ease-out) var(--reveal-delay, 0ms);
 }
 
+/* Un control nunca debe quedar invisible mientras recibe el foco. */
+.reveal:focus-within {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
 /* ── Imágenes diferidas ── */
 img.img-pending {
   opacity: 0;
@@ -85,6 +92,9 @@ img.img-ready {
   html {
     scroll-behavior: auto;
   }
+
+  /* También si se activa la preferencia con una animación ya preparada. */
+  .reveal, img.img-pending { opacity: 1; translate: none; }
 
   *,
   *::before,

@@ -45,4 +45,6 @@
 }
 
 body { background: var(--sand); color: var(--ink); }
-:focus-visible { outline: 3px solid #ffa160; outline-offset: 6px; }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.site-nav :focus-visible, .hero :focus-visible { outline-color: #fff; }
+.skip-link:focus-visible { box-shadow: 0 0 0 6px #fff; }
