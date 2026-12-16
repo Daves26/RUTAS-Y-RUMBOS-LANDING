@@ -1,7 +1,7 @@
 .partnership-section { border-bottom: 1px solid var(--glass-border); }
 .partnership-features { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 16px 24px; }
 .p-feat { display: flex; align-items: center; gap: 10px; }
-.p-feat i { color: var(--orange); }
+.p-feat .icono { color: var(--orange); }
 .partnership-logo-container { display: flex; justify-content: center; }
 .partnership-logo { max-width: min(74%, 460px); height: auto; }
 @media (max-width: 920px) {

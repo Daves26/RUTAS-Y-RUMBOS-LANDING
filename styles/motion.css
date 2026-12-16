@@ -1,34 +1,15 @@
-/* Movimiento compartido: revelado al hacer scroll, fundido de imágenes,
-   transiciones entre páginas y respeto a "reducir movimiento". */
-
-/* ── Revelado al entrar en pantalla (clases gestionadas por motion.js) ── */
+/* El bloque y sus fotos se revelan juntos sin sustituir la transición de hover. */
 .reveal {
-  opacity: 0;
-  translate: 0 22px;
+  animation: fadeUp .48s var(--ease-out) var(--reveal-delay, 0ms) backwards;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  translate: 0 0;
-  transition:
-    opacity 0.6s ease var(--reveal-delay, 0ms),
-    translate 0.75s var(--ease-out) var(--reveal-delay, 0ms);
-}
-
-/* Un control nunca debe quedar invisible mientras recibe el foco. */
-.reveal:focus-within {
-  opacity: 1;
-  translate: none;
-  transition: none;
-}
-
-/* ── Imágenes diferidas ── */
-img.img-pending {
-  opacity: 0;
-}
-
-img.img-ready {
-  transition: opacity 0.5s ease;
+/* Al llegar con el teclado, el control aparece de inmediato. */
+.reveal:focus-within,
+.hero-kicker:focus,
+.hero-actions:focus-within,
+.detail-hero-content > a:focus {
+  animation-delay: 0s;
+  animation-duration: 0s;
 }
 
 /* ── Transiciones entre páginas (View Transitions entre documentos) ── */
@@ -93,16 +74,11 @@ img.img-ready {
     scroll-behavior: auto;
   }
 
-  /* También si se activa la preferencia con una animación ya preparada. */
-  .reveal, img.img-pending { opacity: 1; translate: none; }
-
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0s !important;
     animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
+    transition: none !important;
   }
 }

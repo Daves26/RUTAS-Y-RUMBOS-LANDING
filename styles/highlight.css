@@ -17,7 +17,7 @@
   background: linear-gradient(90deg,#10343b63,#022a3166),url('/olas-full-hd.webp') center / cover;
 }
 .highlight-logo img { width: 48%; height: auto; transform: translateX(12%) rotate(-12deg); filter: brightness(0) invert(1); }
-.highlight-text { padding: clamp(36px, 5vw, 90px) var(--gutter) clamp(36px, 5vw, 90px) 0; }
+.highlight-text { padding: clamp(36px, 5vw, 90px) min(var(--gutter), 96px) clamp(36px, 5vw, 90px) 0; }
 .highlight-text h2, .partnership-title { font-size: clamp(37px, 3.5vw, 70px); margin-bottom: 22px; }
 .highlight-features { display: grid; gap: 14px; margin-top: 28px; }
 .highlight-feat { display: flex; gap: 12px; font-size: clamp(15px, 1vw, 18px); }

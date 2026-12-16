@@ -3,6 +3,13 @@
 @import './animations.css';
 @import './motion.css';
 
+@font-face {
+  font-family: 'Syne';
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('/fuentes/syne.woff2') format('woff2');
+}
+
 html { scroll-padding-top: 32px; }
 body { cursor: auto; }
 a, button { -webkit-tap-highlight-color: transparent; }
@@ -10,6 +17,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
 .detail-nav a:focus-visible, .detail-hero a:focus-visible { outline-color: #fff; }
 .skip-link:focus-visible { box-shadow: 0 0 0 6px #fff; }
 
+/* Los fondos ocupan toda la pantalla; el contenido comparte un eje de 1200 px. */
+:root { --detail-gutter: max(16px, 5%, (100% - 1200px) / 2); }
 .detail-nav {
   position: absolute;
   z-index: 5;
@@ -20,7 +29,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px clamp(16px, 5vw, 80px);
+  padding: 20px var(--detail-gutter);
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);
   view-transition-name: detail-nav;
 }
@@ -40,7 +49,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
   align-items: flex-end;
   min-height: 540px;
   height: min(78svh, 780px);
-  padding: 120px clamp(16px, 7vw, 112px) clamp(60px, 9vh, 100px);
+  padding: 120px var(--detail-gutter) clamp(60px, 9vh, 100px);
   isolation: isolate;
   overflow: hidden;
   background: #202c32;
@@ -67,7 +76,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
 .detail-hero-link { display: inline-flex; margin-top: 30px; padding-bottom: 5px; border-bottom: 1px solid currentColor; color: #fff; font-weight: 600; text-decoration: none; transition: color .2s ease, transform .3s var(--ease-out); }
 .detail-hero-link:hover { color: var(--orange-light); transform: translateY(3px); }
 
-.detail-wrap { max-width: 1360px; margin: auto; padding: 0 clamp(16px, 5vw, 80px); }
+.detail-wrap { margin-inline: var(--detail-gutter); }
 .detail-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 32px 0; color: var(--white-60); font-size: 13px; }
 .detail-crumbs a { color: inherit; text-decoration: none; transition: color .2s ease; }
 .detail-crumbs [aria-current] { color: var(--white); }
@@ -89,12 +98,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
 .detail-card:hover { border-color: var(--glass-border-orange); transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0, 0, 0, .08); }
 .detail-card--with-image { position: relative; padding: 0; overflow: hidden; }
 .detail-card--with-image::before { content: 'Foto próximamente'; position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--glass-border-orange); background: radial-gradient(circle, var(--orange-subtle), transparent 70%), var(--dark-3); color: var(--white-60); font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; text-align: center; }
-.detail-card-photo { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: transparent; transition: transform .9s var(--ease-out); }
+.detail-card-photo { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: transparent; transition: transform .9s var(--ease-out); }
 .detail-card:hover .detail-card-photo { transform: scale(1.04); }
 .detail-card-body { display: flex; flex: 1; flex-direction: column; padding: 30px; }
 .detail-card-num { color: var(--white); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .detail-card h3, .detail-experiences h3 { margin: 24px 0 10px; font-family: 'Syne', sans-serif; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.2; }
 .detail-card p, .detail-experiences p { color: var(--white-60); font-size: 14px; line-height: 1.65; }
+.detail-card-body p { margin-bottom: 16px; }
 .detail-card-tag { align-self: flex-start; margin-top: auto; padding: 0 0 0 10px; border-left: 2px solid var(--orange); color: var(--white); font-size: 12px; font-weight: 600; }
 
 .detail-flight { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10%; align-items: center; }
@@ -180,7 +190,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
 .detail-cta-button { display: inline-flex; justify-content: center; align-items: center; flex: 0 0 auto; min-height: 54px; padding: 16px 24px; border-radius: 100px; background: var(--orange); color: var(--white); font-size: 14px; font-weight: 700; text-decoration: none; text-align: center; transition: box-shadow .25s ease, transform .25s var(--ease-out); }
 .detail-cta-button:hover { box-shadow: 0 6px 18px var(--orange-glow); transform: translateY(-2px); }
 .detail-disclaimer { padding-bottom: 60px; color: var(--white-60); font-size: 12px; line-height: 1.6; }
-.detail-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 32px clamp(16px, 5vw, 80px); border-top: 1px solid var(--glass-border); color: var(--white-60); font-size: 13px; }
+.detail-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 32px var(--detail-gutter); border-top: 1px solid var(--glass-border); color: var(--white-60); font-size: 13px; }
 .detail-footer a { color: var(--white); text-decoration: none; transition: color .2s ease; }
 
 /* Al entrar a un destino la página sube; al volver al inicio baja (motion.css) */
@@ -194,11 +204,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #0c3439; outline-offs
   .detail-cta { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 600px) {
-  .detail-nav { padding: 14px 16px; }
+  .detail-nav { padding-block: 14px; gap: 8px; }
   .detail-logo img { height: 38px; }
   .detail-back { font-size: 13px; display: inline-flex; align-items: center; min-height: 44px; }
   .detail-nav-actions { gap: 16px; }
-  .detail-nav { gap: 8px; }
   .detail-nav-cta { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 12px; font-size: 12px; }
   .detail-hero { min-height: 540px; height: 75svh; padding-bottom: 60px; }
   .detail-hero h1 { font-size: clamp(2.8rem, 11vw, 4.2rem); }

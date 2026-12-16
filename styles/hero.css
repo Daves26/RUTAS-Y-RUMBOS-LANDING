@@ -39,16 +39,17 @@
 .hero-kicker {
   gap: 14px;
   margin-bottom: clamp(20px, 3.45svh, 40px);
-  animation: fadeUp .7s var(--ease-out) backwards;
+  animation: fadeUp .5s var(--ease-out) backwards;
 }
 .hero-kicker::before {
   content: '';
   width: 39px;
   height: 2px;
   background: var(--orange);
-  transition: width .3s var(--ease-out);
+  transform-origin: right;
+  transition: transform .3s var(--ease-out);
 }
-.hero-kicker:hover::before { width: 52px; }
+.hero-kicker:hover::before { transform: scaleX(1.3); }
 .hero-kicker span { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
 .hero h1 {
   font-size: clamp(76px, min(8.45vw, 14.25svh), 168px);
@@ -56,7 +57,7 @@
   letter-spacing: -.064em;
   line-height: .98;
   margin-left: -.038em;
-  animation: fadeUp .85s var(--ease-out) .08s backwards;
+  animation: fadeUp .6s var(--ease-out) .04s backwards;
 }
 .hero h1 em {
   display: inline-block;
@@ -66,7 +67,6 @@
   line-height: .86;
   letter-spacing: -.026em;
   margin-left: .025em;
-  animation: fadeUp .85s var(--ease-out) .14s backwards;
 }
 .hero h1 em span { color: var(--orange); }
 .hero-sub {
@@ -78,7 +78,7 @@
   text-wrap: balance;
   letter-spacing: -.014em;
   color: rgb(255 255 255 / 94%);
-  animation: fadeUp .8s var(--ease-out) .22s backwards;
+  animation: fadeUp .55s var(--ease-out) .1s backwards;
 }
 .hero-actions {
   margin-top: clamp(28px, 4.5svh, 54px);
@@ -86,7 +86,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  animation: fadeUp .8s var(--ease-out) .3s backwards;
+  animation: fadeUp .55s var(--ease-out) .16s backwards;
 }
 .btn-primary, .btn-ghost {
   border-radius: 99px;

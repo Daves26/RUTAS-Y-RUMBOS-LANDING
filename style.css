@@ -18,12 +18,7 @@
 @import './styles/motion.css';
 
 /* Tipografía y paleta de la portada. Las fichas tienen su propia hoja. */
-@font-face {
-  font-family: 'DM Sans';
-  font-weight: 300 800;
-  font-display: swap;
-  src: url('/fuentes/dm-sans.woff2') format('woff2');
-}
+.icono { fill: currentColor; flex: none; vertical-align: -.125em; }
 
 @font-face {
   font-family: 'Instrument Serif';

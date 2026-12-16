@@ -1,6 +1,6 @@
 import './image-fallback.js';
 import { initQuote } from './cotizador.mjs';
-import { initReveal, initImageFade } from './motion.js';
+import { initReveal } from './motion.js';
 
 // Menú móvil (panel accesible)
 const siteNav = document.getElementById('siteNav');
@@ -52,7 +52,6 @@ initReveal(
   '.stat-item, .section-tag, .section-title, .services-grid, .dest-card, ' +
     '.highlight-inner, .partnership-card, .contact-item, .contact-wa-actions, .contact-form-card',
 );
-initImageFade();
 
 // La barra gana presencia al bajar. Solo se toca el DOM cuando cambia el estado.
 let navScrolled = false;

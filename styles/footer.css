@@ -1,7 +1,7 @@
 /* Footer */
 footer {
   border-top: 1px solid var(--glass-border);
-  padding: 36px 20px;
+  padding: 36px var(--gutter);
   padding-bottom: max(36px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
@@ -35,12 +35,6 @@ footer {
   flex-wrap: wrap;
 }
 
-.footer-actions {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
 footer img {
   height: 36px;
   flex-shrink: 0;
@@ -57,7 +51,7 @@ footer img {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 24px;
+  gap: 8px clamp(10px, 3.5vw, 24px);
   justify-content: center;
   align-items: center;
 }
@@ -81,7 +75,7 @@ footer img {
 
 @media (min-width: 769px) {
   footer {
-    padding: 48px 60px;
+    padding: 48px var(--gutter);
     flex-direction: row;
     justify-content: space-between;
     text-align: left;

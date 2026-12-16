@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fuentes/dm-sans.woff2') format('woff2');
+}
+
 /* Reset and document defaults */
 *,
 *::before,
@@ -26,18 +33,11 @@ body {
   overflow-x: hidden;
   cursor: auto;
   -webkit-tap-highlight-color: transparent;
-  transition: var(--theme-transition);
 }
 
 a,
 button {
   cursor: pointer;
-}
-
-.highlight-inner,
-.contact-item,
-.contact-form-card {
-  transition: var(--theme-transition);
 }
 
 /* Primer enlace del teclado; sin afectar la portada ni el espacio de la barra. */
