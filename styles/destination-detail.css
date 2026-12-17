@@ -430,3 +430,11 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
   border-radius: 14px;
   background: var(--detail-sage);
 }
+
+/* Alojamientos de Cartagena con el mismo formato editorial de los planes. */
+.detail-stay-note { margin-top: 12px; color: var(--detail-muted); font-size: .9375rem; line-height: 1.55; }
+.detail-stay-meta { margin-top: 6px; color: var(--detail-muted); font-size: .8125rem; font-weight: 600; }
+.detail-stay-image { overflow: hidden; border-radius: 14px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .detail-stay-grid > div:hover .detail-card-photo { transform: scale(1.03); }
+}
