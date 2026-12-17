@@ -264,7 +264,14 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
 .detail-flight-note p { margin-top: 8px; font-size: .9375rem; }
 
 .detail-inspire { padding-block: var(--detail-section-space); border-top: 1px solid var(--glass-border); }
-.detail-experiences { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.5vw, 44px); margin-top: 30px; }
+/* Deja al menos 220px por tarjeta y conserva el máximo de tres columnas. */
+.detail-experiences {
+  --detail-grid-gap: clamp(20px, 3.5vw, 44px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(220px, calc((100% - 2 * var(--detail-grid-gap)) / 3))), 1fr));
+  gap: var(--detail-grid-gap);
+  margin-top: 30px;
+}
 .detail-experiences > div { padding-top: 16px; border-top: 1px solid var(--glass-border); }
 .detail-experiences span { display: inline-flex; align-items: center; gap: 8px; }
 .detail-experiences span::after { content: ''; height: 2px; width: 18px; background: var(--detail-accent); }
@@ -361,9 +368,8 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
   .detail-hero h1 { font-size: clamp(2.5rem, min(10vw, 16svh), 4.5rem); }
 }
 
-/* Atajos y destinos relacionados del piloto de Cartagena. */
-.detail-highlights--with-shortcuts { padding-bottom: 0; }
-.detail-shortcuts { margin-block: 22px clamp(32px, 5vw, 64px); }
+/* Atajos al llegar desde el hero y otros destinos al final. */
+.detail-shortcuts { margin-top: 22px; }
 .detail-shortcuts ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
 .detail-shortcuts a {
   display: inline-flex;

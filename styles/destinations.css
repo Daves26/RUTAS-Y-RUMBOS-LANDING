@@ -166,3 +166,58 @@
   .dest-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 240px; }
   .dest-card:first-child { grid-column: span 2; }
 }
+
+/* En móvil se ven más opciones tras «Explorar destinos», sin cambiar su orden. */
+@media (width < 620px) {
+  .destinations { padding-block: 24px 42px; }
+  .destinations .section-tag { margin-bottom: 8px; }
+  .destinations .section-title { font-size: clamp(1.9375rem, 8.4vw, 2.5rem); }
+  .dest-grid { grid-auto-rows: auto; gap: 10px; margin-top: 18px; }
+  .dest-card { min-height: 0; }
+  .dest-img-container { min-height: 154px; padding: 42px 12px 12px; }
+  .dest-card:first-child .dest-img-container { min-height: clamp(134px, 38vw, 180px); }
+  .dest-card:first-child .dest-img { object-position: center 24%; }
+  .dest-img-container::after {
+    background: linear-gradient(0deg, rgb(2 25 29 / 91%), rgb(2 25 29 / 62%) 46%, transparent 92%);
+  }
+  .dest-info { overflow-wrap: anywhere; }
+  .dest-name { font-size: 1.125rem; }
+  .dest-card:first-child .dest-name { font-size: 1.375rem; }
+  .dest-subtitle { font-size: .8125rem; }
+  .dest-region { font-size: .75rem; margin-top: 3px; }
+  .dest-explore { top: 9px; right: 9px; width: 30px; height: 30px; font-size: 1rem; }
+}
+
+@media (390px <= width < 620px) {
+  .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dest-card:first-child { grid-column: 1 / -1; }
+}
+
+/* Conservamos la destacada; las otras cuatro tienen una miniatura y texto legible. */
+@media (width < 390px) {
+  .dest-card:not(:first-child) .dest-img-container {
+    --dest-thumb: clamp(72px, 27vw, 100px);
+    min-height: 84px;
+    padding: 10px 34px 10px calc(var(--dest-thumb) + 10px);
+    align-items: center;
+    background: #fff;
+  }
+  .dest-card:not(:first-child) .dest-img { width: var(--dest-thumb); }
+  .dest-card:not(:first-child) .dest-img-container::after { content: none; }
+  .dest-card:not(:first-child) :is(.dest-name, .dest-subtitle, .dest-region) { color: var(--ink); text-shadow: none; }
+  .dest-card:not(:first-child) .dest-explore {
+    top: 50%;
+    right: 7px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: #edf1eb;
+    color: var(--ink);
+    translate: 0 -50%;
+    backdrop-filter: none;
+  }
+  .dest-card:not(:first-child):is(:hover, :focus-visible) .dest-explore {
+    background: var(--orange);
+    color: var(--white);
+  }
+}

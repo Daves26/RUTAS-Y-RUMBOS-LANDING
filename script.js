@@ -1,6 +1,7 @@
 import './image-fallback.js';
 import { initQuote } from './cotizador.mjs';
 import { initReveal } from './motion.js';
+import { initDestinationReturn } from './destination-return.mjs';
 
 // Menú móvil (panel accesible)
 const siteNav = document.getElementById('siteNav');
@@ -44,6 +45,7 @@ matchMedia('(max-width: 980px)').addEventListener('change', (event) => {
 });
 
 initQuote(document.querySelector('.contact-form-card'));
+initDestinationReturn(document.querySelector('#destinos .dest-grid'));
 
 // ── Movimiento ──────────────────────────────────────────────────────────
 
