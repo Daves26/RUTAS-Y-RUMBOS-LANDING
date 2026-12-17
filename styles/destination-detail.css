@@ -360,3 +360,60 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
   .detail-hero { min-height: max(330px, 100svh); padding-block: 100px 30px; }
   .detail-hero h1 { font-size: clamp(2.5rem, min(10vw, 16svh), 4.5rem); }
 }
+
+/* Atajos y destinos relacionados del piloto de Cartagena. */
+.detail-highlights--with-shortcuts { padding-bottom: 0; }
+.detail-shortcuts { margin-block: 22px clamp(32px, 5vw, 64px); }
+.detail-shortcuts ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.detail-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px clamp(9px, 1.4vw, 20px);
+  border: 1px solid var(--detail-muted);
+  border-radius: 99px;
+  color: var(--detail-ink);
+  font-size: clamp(.8125rem, 1.25vw, .9375rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+.detail-shortcuts a:hover { background: var(--detail-ink); color: #fff; }
+
+.detail-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  list-style: none;
+}
+.detail-related-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  height: 100%;
+  padding: var(--detail-card-padding);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  background: var(--detail-sage);
+  color: var(--detail-ink);
+  text-decoration: none;
+}
+.detail-related-card h3 { font-size: clamp(1.125rem, 2.1vw, 1.625rem); font-weight: 600; letter-spacing: -.025em; }
+.detail-related-card p { grid-column: 1; color: var(--detail-muted); font-size: .9375rem; line-height: 1.55; }
+.detail-related-card span {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+}
+.detail-related-card:is(:hover, :focus-visible) h3 { text-decoration: underline; text-underline-offset: .15em; }
+.detail-related-card:is(:hover, :focus-visible) span { background: var(--detail-ink); color: #fff; }
+@media (max-width: 600px) {
+  .detail-related-grid { grid-template-columns: 1fr; }
+}
