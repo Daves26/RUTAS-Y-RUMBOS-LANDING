@@ -438,3 +438,24 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .detail-stay-grid > div:hover .detail-card-photo { transform: scale(1.03); }
 }
+
+/* Créditos exigidos por las licencias de las fotos de planes. */
+.detail-experience-photo figcaption {
+  margin-top: 8px;
+  color: var(--detail-muted);
+  font-size: .75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.detail-experience-photo figcaption a { color: inherit; text-underline-offset: .18em; }
+.detail-experience-photo figcaption a:hover { text-decoration-color: var(--detail-accent); }
+.detail-experience-photo figcaption a[href^="https://creativecommons.org/"] { white-space: nowrap; }
+@media (min-width: 601px) {
+  .detail-experience-photo figcaption { min-block-size: 4lh; }
+}
+@media (min-width: 801px) {
+  .detail-experience-photo figcaption { min-block-size: 3lh; }
+}
+@media (min-width: 1080px) {
+  .detail-experience-photo figcaption { min-block-size: 2lh; }
+}

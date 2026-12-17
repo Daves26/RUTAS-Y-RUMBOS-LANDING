@@ -109,7 +109,7 @@
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* Oferta editorial de la tarjeta de Cartagena; la región sigue en su propia línea. */
+/* Resumen de cada destino; la región sigue en su propia línea. */
 .dest-subtitle {
   color: #fff;
   font-size: .875rem;
