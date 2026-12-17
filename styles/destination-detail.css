@@ -430,13 +430,3 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
   border-radius: 14px;
   background: var(--detail-sage);
 }
-.detail-experience-photo figcaption { margin-top: 8px; color: var(--detail-muted); font-size: .75rem; line-height: 1.45; }
-.detail-experience-photo a { color: inherit; text-underline-offset: .18em; }
-.detail-experience-photo a:hover { text-decoration-color: var(--detail-accent); }
-.detail-experience-photo a[href^="https://creativecommons.org/"] { white-space: nowrap; }
-@media (min-width: 601px) {
-  .detail-experience-photo figcaption { min-height: 3lh; }
-}
-@media (min-width: 1080px) {
-  .detail-experience-photo figcaption { min-height: 2lh; }
-}
