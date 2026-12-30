@@ -75,14 +75,14 @@ Abre la dirección que aparece en la terminal, normalmente `http://localhost:517
 ├── styles/                  Estilos por bloque; colores en tokens.css
 ├── public/                  Imágenes, videos, logos y fuentes
 ├── tests/                   Pruebas con node:test
-└── vite.config.mjs          Páginas del build y metadatos sociales
+└── vite.config.mjs          Páginas del build, metadatos, sitemap y robots.txt
 ```
 
 ### Dónde cambiar cada cosa
 
 | Quiero cambiar… | Archivo |
 | --- | --- |
-| Textos, servicios o contacto de la portada | [`index.html`](index.html) |
+| Textos, servicios o contacto de la portada | [`index.html`](index.html); si cambia el contacto, también `structuredData` en [`vite.config.mjs`](vite.config.mjs) |
 | El contenido de un destino | `destinos/<destino>/index.html` |
 | El número que recibe las cotizaciones | [`cotizador.mjs`](cotizador.mjs) |
 | Los colores | [`styles/tokens.css`](styles/tokens.css) |
@@ -101,7 +101,7 @@ El build usa el dominio de producción para generar la URL canónica y las vista
 | `RUTAS_SITE_URL` | Opcional. Origen HTTPS sin rutas, por ejemplo `https://agencia.example`. Tiene prioridad. |
 | `VERCEL_PROJECT_PRODUCTION_URL` | La proporciona Vercel. Se usa si no existe la anterior. |
 
-Sin ninguna de las dos, el build funciona, pero no incluye la URL canónica. Hay más detalles en [Metadatos para compartir](docs.md#metadatos-para-compartir).
+Sin ninguna de las dos, el build funciona, pero no incluye la URL canónica, los datos estructurados ni el sitemap. Hay más detalles en [Metadatos para compartir](docs.md#metadatos-para-compartir).
 
 ## Documentación y créditos
 

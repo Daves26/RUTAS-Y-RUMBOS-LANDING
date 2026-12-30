@@ -155,6 +155,15 @@ La portada y las fichas definen título, descripción, imagen y texto alternativ
 - Para fijar el dominio canónico, configura `RUTAS_SITE_URL` en el entorno del build. Usa el origen HTTPS del sitio (por ejemplo, `https://agencia.example`), sin rutas ni parámetros. Tiene prioridad sobre la variable de Vercel.
 - Sin dominio configurado, el build local sigue funcionando: no genera URL canónica ni `og:url` y deja las imágenes sociales con rutas relativas.
 
+### Buscadores
+
+Con un dominio configurado, el build también genera:
+
+- Los datos estructurados de la portada (`structuredData` en `vite.config.mjs`): nombre del sitio, imagen principal y datos de la agencia. Si cambian el teléfono, el correo, la dirección o el horario, actualízalos también ahí.
+- `sitemap.xml`, con la portada y los destinos de la lista `pages`, y su enlace en `robots.txt`.
+
+El sello se muestra como fondo de CSS, no como `<img>`, para que Google no lo elija como miniatura del resultado.
+
 Después de desplegar, comprueba que tanto la página como la imagen de cada vista previa respondan en el dominio publicado.
 
 ---

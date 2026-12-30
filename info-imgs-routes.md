@@ -10,6 +10,7 @@ Todo está en `public/` y se enlaza desde la raíz: `public/sello.svg` se usa co
 | Imagen mientras carga el video | `olas-full-hd.webp`, `olas-movil-hd.webp` |
 | Pie de página | `footer-caribe.webp`, `footer-caribe-movil.webp` |
 | Logos y sello | `logo-rutas-y-rumbos.png`, `logo-satena.svg`, `sello.svg` |
+| Icono del sitio (pestaña y Google) | `icono-rutas-y-rumbos.png` |
 | Iconos | `iconos.svg` |
 
 Antes de cambiar el video, lee [Video de portada](docs.md#video-de-portada).

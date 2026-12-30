@@ -107,12 +107,14 @@
 .btn-primary:hover svg { transform: translateX(4px); }
 .btn-ghost:hover { background: #fff; color: var(--ink); transform: translateY(-2px); }
 .hero .btn-primary:active, .btn-ghost:active { transform: scale(.98); transition-duration: .08s; }
+/* El sello va como fondo para que los buscadores no lo elijan como miniatura. */
 .postmark {
   position: absolute;
   right: var(--gutter);
   top: 68%;
   width: clamp(160px, 13.5vw, 242px);
-  height: auto;
+  aspect-ratio: 235 / 170;
+  background: url('/sello.svg') center / contain no-repeat;
   transform: translateY(-50%) rotate(-12deg);
   opacity: .8;
   mix-blend-mode: multiply;
