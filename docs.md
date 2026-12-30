@@ -86,12 +86,21 @@ Rutas y Rumbos Landing/
 
 ### Video de portada
 
-El video parte de una [toma aérea de Ruvim M](https://www.pexels.com/video/top-view-of-beach-waves-crashing-on-seashore-4183071/) con [licencia de Pexels](https://www.pexels.com/license/). Los archivos están en `public/`. El mar está recoloreado a azul caribe en los propios archivos. Para sustituir la toma, actualiza cada MP4 y el WebP del mismo nombre.
+El video parte de una [toma aérea de Ruvim M](https://www.pexels.com/video/top-view-of-beach-waves-crashing-on-seashore-4183071/) con [licencia de Pexels](https://www.pexels.com/license/). Los archivos están en `public/`. El mar está recoloreado a azul caribe en los propios archivos. El navegador carga la versión AV1 (`-av1.mp4`) si la admite y, si no, la H.264. Para sustituir la toma, actualiza los dos MP4 y el WebP de cada tamaño.
 
 | Relación ancho/alto de pantalla | Video | Resolución |
 | --- | --- | --- |
-| Desde 4/5 | `olas-full-hd.mp4` | 1920 × 1080 |
-| Inferior a 4/5 | `olas-movil-hd.mp4` | 960 × 1440 |
+| Desde 4/5 | `olas-full-hd-av1.mp4` (6,3 MB), `olas-full-hd.mp4` (8,9 MB) | 1920 × 1080 |
+| Inferior a 4/5 | `olas-movil-hd-av1.mp4` (3,8 MB), `olas-movil-hd.mp4` (5,5 MB) | 960 × 1440 |
+
+Los archivos se generaron con [ffmpeg](https://ffmpeg.org/) a partir de MP4 de 18,4 y 9,2 MB, que siguen en el historial de git (commit `4a4eaec`). Para repetirlo, parte siempre del video de mayor calidad, no de uno ya comprimido:
+
+```sh
+ffmpeg -i original.mp4 -an -c:v libaom-av1 -crf 42 -b:v 0 -cpu-used 6 -row-mt 1 -tiles 2x1 -pix_fmt yuv420p -movflags +faststart olas-full-hd-av1.mp4
+ffmpeg -i original.mp4 -an -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart olas-full-hd.mp4
+```
+
+Si cambias la resolución o el perfil del AV1, actualiza también `codecs` en los `<source>` de `index.html`.
 
 ### Paleta
 
@@ -102,6 +111,10 @@ Los colores compartidos por la portada y las fichas están en `styles/tokens.css
 - Cada ficha está en `destinos/<slug>/index.html`. Los hoteles, aerolíneas, experiencias y textos de WhatsApp se editan directamente en ese archivo. Las fichas comparten `styles/destination-detail.css` y `destination.js`.
 - Los nombres de hoteles y aerolíneas son **referencias editoriales**, no un ranking ni garantía de rutas, tarifas o disponibilidad. Confirmar la oferta vigente antes de ofrecerla a un cliente. Europa y México muestran ejemplos ubicados por ciudad o zona; los alojamientos de la ficha de San Andrés están en San Andrés, no en Providencia.
 - Al agregar un destino nuevo, crear su `destinos/<slug>/index.html`, añadir el enlace en `index.html` y agregar el slug al arreglo de `vite.config.mjs`. `npm run build` genera los HTML bajo `dist/destinos/`; el alojamiento estático debe servir `index.html` al abrir las rutas con barra final.
+
+#### Fotografías de destinos
+
+Cada destino usa dos archivos en `public/`: `destino-<slug>.jpg` y una copia de 600 px de ancho, `destino-<slug>-600.webp`. Las tarjetas de la portada cargan la copia pequeña cuando basta, y la ficha la muestra mientras descarga el JPG. Al reemplazar una foto, regenera los dos archivos y actualiza en `index.html` el ancho del JPG indicado en `srcset`.
 
 #### Fotografías de hoteles
 

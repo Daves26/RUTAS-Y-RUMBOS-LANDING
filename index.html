@@ -80,7 +80,9 @@
 <main id="contenido" tabindex="-1">
 <section class="hero" id="home" tabindex="-1" aria-labelledby="hero-title">
   <video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source media="(aspect-ratio < 4/5)" src="/olas-movil-hd-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
     <source media="(aspect-ratio < 4/5)" src="/olas-movil-hd.mp4" type="video/mp4">
+    <source src="/olas-full-hd-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
     <source src="/olas-full-hd.mp4" type="video/mp4">
   </video>
   <div class="hero-copy">
@@ -137,7 +139,7 @@
   <div class="dest-grid">
     <a class="dest-card dest-card-1" href="/destinos/punta-cana/" aria-label="Explorar Punta Cana, República Dominicana" aria-describedby="punta-cana-subtitulo">
       <div class="dest-img-container">
-        <img src="/destino-punta-cana.jpg" alt="Playa de Punta Cana" class="dest-img" loading="lazy" decoding="async">
+        <img src="/destino-punta-cana.jpg" srcset="/destino-punta-cana-600.webp 600w, /destino-punta-cana.jpg 1176w" sizes="(min-width: 961px) 45vw, 88vw" alt="Playa de Punta Cana" class="dest-img" loading="lazy" decoding="async">
         <div class="dest-info">
           <div class="dest-name">Punta Cana</div>
           <div class="dest-subtitle" id="punta-cana-subtitulo">Playas y aventura en el Caribe</div>
@@ -149,7 +151,7 @@
 
     <a class="dest-card dest-card-2" href="/destinos/europa/" aria-label="Explorar Europa" aria-describedby="europa-subtitulo">
       <div class="dest-img-container">
-        <img src="/destino-europa.jpg" alt="Paisaje europeo" class="dest-img" loading="lazy" decoding="async">
+        <img src="/destino-europa.jpg" srcset="/destino-europa-600.webp 600w, /destino-europa.jpg 736w" sizes="(min-width: 961px) 23vw, (min-width: 390px) 44vw, 100px" alt="Paisaje europeo" class="dest-img" loading="lazy" decoding="async">
         <div class="dest-info">
           <div class="dest-name">Europa</div>
           <div class="dest-subtitle" id="europa-subtitulo">De Roma a Madrid</div>
@@ -161,7 +163,7 @@
 
     <a class="dest-card dest-card-3" href="/destinos/cartagena/" aria-label="Explorar Cartagena, Colombia" aria-describedby="cartagena-subtitulo">
       <div class="dest-img-container">
-        <img src="/destino-cartagena.jpg" alt="Cartagena de Indias" class="dest-img" loading="lazy" decoding="async">
+        <img src="/destino-cartagena.jpg" srcset="/destino-cartagena-600.webp 600w, /destino-cartagena.jpg 1152w" sizes="(min-width: 961px) 23vw, (min-width: 390px) 44vw, 100px" alt="Cartagena de Indias" class="dest-img" loading="lazy" decoding="async">
         <div class="dest-info">
           <div class="dest-name">Cartagena</div>
           <div class="dest-subtitle" id="cartagena-subtitulo">Historia entre murallas</div>
@@ -173,7 +175,7 @@
 
     <a class="dest-card dest-card-4" href="/destinos/san-andres/" aria-label="Explorar San Andrés y Providencia, Colombia" aria-describedby="san-andres-subtitulo">
       <div class="dest-img-container">
-        <img src="/destino-san-andres.jpg" alt="Mar de San Andrés" class="dest-img" loading="lazy" decoding="async">
+        <img src="/destino-san-andres.jpg" srcset="/destino-san-andres-600.webp 600w, /destino-san-andres.jpg 1093w" sizes="(min-width: 961px) 23vw, (min-width: 390px) 44vw, 100px" alt="Mar de San Andrés" class="dest-img" loading="lazy" decoding="async">
         <div class="dest-info">
           <div class="dest-name">San Andrés & Providencia</div>
           <div class="dest-subtitle" id="san-andres-subtitulo">Mar de colores y cayos</div>
@@ -185,7 +187,7 @@
 
     <a class="dest-card dest-card-5" href="/destinos/mexico/" aria-label="Explorar México" aria-describedby="mexico-subtitulo">
       <div class="dest-img-container">
-        <img src="/destino-mexico.jpg" alt="Paisaje de México" class="dest-img" loading="lazy" decoding="async">
+        <img src="/destino-mexico.jpg" srcset="/destino-mexico-600.webp 600w, /destino-mexico.jpg 736w" sizes="(min-width: 961px) 23vw, (min-width: 390px) 44vw, 100px" alt="Paisaje de México" class="dest-img" loading="lazy" decoding="async">
         <div class="dest-info">
           <div class="dest-name">México</div>
           <div class="dest-subtitle" id="mexico-subtitulo">De Teotihuacán a Tulum</div>

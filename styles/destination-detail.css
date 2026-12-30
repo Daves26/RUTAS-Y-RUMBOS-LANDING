@@ -59,12 +59,12 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
   font-size: clamp(.8125rem, 1.05vw, 1rem);
   font-weight: 600;
   white-space: nowrap;
-  transition: color .25s, background-color .25s;
+  transition: color .25s, background-color .25s, transform .25s var(--ease-out);
 }
 .detail-back:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--detail-accent); }
 .detail-nav-cta { border: 1px solid rgb(255 255 255 / 76%); padding-inline: clamp(12px, 2.25vw, 24px); border-radius: 99px; background: rgb(6 42 72 / 44%); }
 .detail-nav-cta:hover { color: var(--detail-ink); background: #fff; }
-.detail-nav a:active, .detail-cta-button:active { transform: scale(.98); transition-duration: .08s; }
+.detail-nav a:active, .detail-hero-link:active, .detail-cta-button:active { transform: scale(.98); transition-duration: .08s; }
 
 .detail-hero {
   position: relative;
@@ -80,8 +80,9 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
   /* Mismo nombre que la tarjeta del inicio: la tarjeta se expande en este hero. */
   view-transition-name: dest-hero;
 }
-.detail-hero-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.detail-hero-img--cartagena { object-position: 50% 44%; }
+/* El fondo es la foto de la tarjeta, ya en caché: se ve mientras llega la grande. */
+.detail-hero-img { background: center / cover; position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.detail-hero-img--cartagena { object-position: 50% 44%; background-position: 50% 44%; }
 .detail-hero::after {
   content: '';
   position: absolute;
@@ -92,11 +93,11 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
     linear-gradient(0deg, rgb(4 30 53 / 70%) 0%, transparent 72%);
 }
 .detail-hero-content { width: 100%; max-width: 880px; min-width: 0; }
-.detail-hero-content > * { animation: fadeUp .8s var(--ease-out) backwards; }
-.detail-hero-content > :nth-child(1) { animation-delay: .12s; }
-.detail-hero-content > :nth-child(2) { animation-delay: .2s; }
-.detail-hero-content > :nth-child(3) { animation-delay: .28s; }
-.detail-hero-content > :nth-child(4) { animation-delay: .36s; }
+.detail-hero-content > * { animation: fadeUp .5s var(--ease-out) backwards; }
+.detail-hero-content > :nth-child(1) { animation-delay: .08s; }
+.detail-hero-content > :nth-child(2) { animation-delay: .12s; }
+.detail-hero-content > :nth-child(3) { animation-delay: .16s; }
+.detail-hero-content > :nth-child(4) { animation-delay: .2s; }
 .detail-eyebrow, .detail-kicker {
   display: inline-flex;
   align-items: center;
@@ -127,7 +128,7 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
   font-size: .9375rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color .25s, background-color .25s;
+  transition: color .25s, background-color .25s, transform .25s var(--ease-out);
 }
 .detail-hero-link:hover { background: #fff; color: var(--detail-ink); }
 
@@ -146,7 +147,7 @@ a:focus-visible { outline: 3px solid var(--detail-ink); outline-offset: 4px; }
 .detail-crumbs a:hover, .detail-footer a:hover { text-decoration-color: var(--detail-accent); }
 .detail-crumbs a { display: inline-flex; align-items: center; min-height: 24px; }
 .detail-crumbs [aria-current] { color: var(--detail-ink); font-weight: 700; }
-.detail-wrap h2 { margin-top: .3em; font-size: clamp(2.125rem, 4.5vw, 4.5rem); line-height: 1.08; text-wrap: balance; }
+.detail-wrap h2 { margin-top: .3em; font-size: clamp(2.125rem, 4.5vw, 4.5rem); line-height: 1.08; text-wrap: balance; scroll-margin-top: calc(.3em + 20px); /* deja ver el rótulo de encima */ }
 .detail-intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8%; align-items: end; padding: clamp(42px, 6vw, 86px) 0 28px; }
 .detail-intro p, .detail-heading p, .detail-flight p, .detail-cta p { color: var(--detail-muted); font-size: 1.0625rem; line-height: 1.65; }
 .detail-highlights { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: var(--detail-section-space); }

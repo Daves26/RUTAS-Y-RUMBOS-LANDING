@@ -106,6 +106,7 @@
 .hero .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 .btn-primary:hover svg { transform: translateX(4px); }
 .btn-ghost:hover { background: #fff; color: var(--ink); transform: translateY(-2px); }
+.hero .btn-primary:active, .btn-ghost:active { transform: scale(.98); transition-duration: .08s; }
 .postmark {
   position: absolute;
   right: var(--gutter);

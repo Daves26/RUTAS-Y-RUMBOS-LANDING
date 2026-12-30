@@ -61,6 +61,7 @@
 ::view-transition-new(dest-hero) {
   height: 100%;
   object-fit: cover;
+  overflow: clip; /* Recorta ambas capturas al mismo marco. */
 }
 
 ::view-transition-group(site-nav),

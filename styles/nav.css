@@ -71,9 +71,10 @@
   border-radius: 80px;
   border: 1px solid rgb(255 255 255 / 76%);
   background: rgb(10 47 79 / 7%);
-  transition: color .25s, background-color .25s;
+  transition: color .25s, background-color .25s, transform .25s var(--ease-out);
 }
 .nav-cta:hover { color: var(--ink); background: #fff; }
+.nav-cta:active { transform: scale(.98); transition-duration: .08s; }
 .nav-cta:hover svg { transform: translate(2px,-2px); }
 .nav-toggle { display: none; }
 
@@ -103,7 +104,11 @@
   .nav-links {
     position: absolute;
     inset: 100% 0 auto;
-    display: none;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility .2s;
     padding: 18px var(--gutter) 36px;
     background: var(--deep);
     max-height: calc(100svh - 84px);
@@ -112,9 +117,8 @@
   .nav-links li { border-top: 1px solid rgb(255 255 255 / 20%); }
   .nav-links a { padding: 14px 0; font-size: 22px; }
   .nav-links a::after { display: none; }
-  .nav-open .nav-links { display: block; animation: menu-in .35s var(--ease-out); }
+  .nav-open .nav-links { visibility: visible; opacity: 1; transform: none; transition-duration: .35s; }
 }
-@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
 
 @media (max-width: 600px) {
   .site-nav { padding-block: max(env(safe-area-inset-top), 17px) 17px; gap: 12px; }
@@ -146,6 +150,9 @@
   .nav-toggle { display: none; }
   .nav-links {
     position: static;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;

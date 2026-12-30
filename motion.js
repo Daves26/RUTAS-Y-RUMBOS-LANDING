@@ -1,5 +1,7 @@
 // Movimiento compartido entre la portada y las fichas de destino.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Píxeles bajo la pantalla a los que se prepara la entrada de un bloque.
+const LEAD = 24;
 
 export function initReveal(selector) {
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
@@ -18,8 +20,8 @@ export function initReveal(selector) {
       if (!isIntersecting && boundingClientRect.top > 0) continue;
       observer.unobserve(target);
 
-      // No repetir la entrada al restaurar el scroll o saltar a un ancla.
-      if (initial || !isIntersecting || !rootBounds || boundingClientRect.top < rootBounds.bottom * 0.6) continue;
+      // Si ya se pintó en pantalla (scroll rápido, ancla), ocultarlo parpadearía.
+      if (initial || !isIntersecting || !rootBounds || boundingClientRect.top < rootBounds.bottom - LEAD) continue;
 
       target.style.setProperty('--reveal-delay', `${delay}ms`);
       target.classList.add('reveal');
@@ -30,7 +32,7 @@ export function initReveal(selector) {
       delay = Math.min(delay + 40, 120);
     }
     initial = false;
-  }, { rootMargin: '0px 0px 24px' });
+  }, { rootMargin: `0px 0px ${LEAD}px` });
 
   document.querySelectorAll(selector).forEach((el) => observer.observe(el));
 }

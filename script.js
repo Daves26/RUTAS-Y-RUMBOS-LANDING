@@ -131,10 +131,9 @@ if (film.canPlayType('video/mp4')) {
     syncButton();
     syncFilm();
   });
-  film.addEventListener('playing', () => {
-    film.classList.add('is-ready');
-    syncButton();
-  });
+  // «play» llega al pedir la reproducción; «playing», cuando ya hay imagen.
+  film.addEventListener('play', syncButton);
+  film.addEventListener('playing', () => film.classList.add('is-ready'));
   film.addEventListener('pause', syncButton);
   const showPoster = () => {
     toggle.hidden = true;
