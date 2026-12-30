@@ -94,11 +94,10 @@ if ('IntersectionObserver' in window) {
   navLinks.forEach((_, section) => spy.observe(section));
 }
 
-// El video solo se reproduce cuando la portada está visible.
+// El video arranca al abrir la página y solo se reproduce con la portada visible.
 const film = document.querySelector('.hero-film');
 const toggle = document.querySelector('.film-toggle');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let requested = !motion.matches && !navigator.connection?.saveData;
+let requested = true;
 let visible = true;
 
 function syncFilm() {
@@ -145,10 +144,6 @@ if (film.canPlayType('video/mp4')) {
   film.addEventListener('error', showPoster);
   film.querySelector('source:last-child').addEventListener('error', showPoster);
 
-  motion.addEventListener('change', () => {
-    requested = !motion.matches && !navigator.connection?.saveData;
-    syncFilm();
-  });
   document.addEventListener('visibilitychange', syncFilm);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

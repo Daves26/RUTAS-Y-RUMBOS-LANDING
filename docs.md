@@ -80,7 +80,7 @@ Rutas y Rumbos Landing/
 - Menú móvil accesible (ARIA, Escape, cierre al redimensionar).
 - El video se pausa cuando la portada sale de la pantalla o se oculta la pestaña. Si la persona lo pausa con el botón, permanece en pausa al volver o girar el dispositivo.
 - El botón muestra un icono de 28 px y tiene una superficie interactiva de 44 × 44 px.
-- Con movimiento reducido o ahorro de datos detectado, se muestra el fotograma WebP hasta que la persona inicia la reproducción.
+- El video se reproduce automáticamente al abrir la página, incluso con movimiento reducido o ahorro de datos. Si el navegador bloquea la reproducción automática, se muestra el fotograma WebP hasta que la persona pulsa el botón.
 - `motion.js` y `styles/motion.css` gestionan las animaciones de entrada y las transiciones a las fichas.
 - El formulario abre un borrador en WhatsApp para que la persona decida si lo envía.
 
