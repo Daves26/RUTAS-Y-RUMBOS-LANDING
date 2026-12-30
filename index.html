@@ -263,7 +263,7 @@
       </div>
     </div>
     <div class="partnership-logo-container">
-      <img src="/logo-satena-oscuro.png" alt="Logo SATENA" class="partnership-logo" width="500" height="500" loading="lazy" decoding="async">
+      <img src="/logo-satena.svg" alt="Logo SATENA" class="partnership-logo" width="2042" height="410" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -274,25 +274,31 @@
 
   <div class="contact-grid">
     <form class="contact-form-card" aria-labelledby="cotizacion" hidden>
-      <h3 id="cotizacion">Cotiza tu viaje gratis</h3>
+      <h3 id="cotizacion">Cotiza tu viaje <em>gratis.</em></h3>
       <p class="form-hint" id="ayuda-destino">Elige un destino o cuéntanos tu idea en el mensaje. Los demás datos son opcionales.</p>
-      <div class="form-group">
-        <label class="form-label" for="destino">Destino de interés</label>
-        <select id="destino" name="destino" class="form-select" aria-describedby="ayuda-destino">
-          <option value="">Por definir</option>
-          <option>San Andrés &amp; Providencia</option>
-          <option>Cartagena</option>
-          <option>Punta Cana</option>
-          <option>México</option>
-          <option>Medellín</option>
-          <option>Europa</option>
-          <option>Cancún</option>
-          <option>Miami</option>
-          <option>Cruceros</option>
-          <option value="otro">Otro destino</option>
-        </select>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="destino">Destino de interés</label>
+          <select id="destino" name="destino" class="form-select" aria-describedby="ayuda-destino">
+            <option value="">Por definir</option>
+            <option>San Andrés &amp; Providencia</option>
+            <option>Cartagena</option>
+            <option>Punta Cana</option>
+            <option>México</option>
+            <option>Medellín</option>
+            <option>Europa</option>
+            <option>Cancún</option>
+            <option>Miami</option>
+            <option>Cruceros</option>
+            <option value="otro">Otro destino</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="viajeros">Número de viajeros</label>
+          <input id="viajeros" name="viajeros" class="form-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 2">
+        </div>
       </div>
-      <div class="quote-dates">
+      <div class="form-row">
         <div class="form-group">
           <label class="form-label" for="salida">Salida</label>
           <input id="salida" name="salida" class="form-input" type="date">
@@ -303,23 +309,23 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label" for="viajeros">Número de viajeros</label>
-        <input id="viajeros" name="viajeros" class="form-input" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 2">
-      </div>
-      <div class="form-group">
         <label class="form-label" for="mensaje">Mensaje</label>
-        <textarea id="mensaje" name="mensaje" class="form-textarea" maxlength="600" placeholder="Otro destino, ciudad de salida, fechas flexibles o tipo de viaje…"></textarea>
+        <textarea rows="2" id="mensaje" name="mensaje" class="form-textarea" maxlength="600" placeholder="Otro destino, ciudad de salida, fechas flexibles o tipo de viaje…"></textarea>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="nombre">Nombre</label>
-        <input id="nombre" name="nombre" class="form-input" type="text" autocomplete="name" maxlength="80" placeholder="Tu nombre">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" class="form-input" type="text" autocomplete="name" maxlength="80" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="telefono">Teléfono de contacto</label>
+          <input id="telefono" name="telefono" class="form-input" type="tel" autocomplete="tel" maxlength="30" placeholder="+57 300 000 0000">
+        </div>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="telefono">Teléfono de contacto</label>
-        <input id="telefono" name="telefono" class="form-input" type="tel" autocomplete="tel" maxlength="30" placeholder="+57 300 000 0000">
+      <div class="form-actions">
+        <button class="form-submit" type="submit">Continuar en WhatsApp <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <p class="form-note">Se abrirá un borrador en WhatsApp. Tú decides si lo envías.</p>
       </div>
-      <p class="form-hint">Se abrirá un borrador en WhatsApp. Tú decides si lo envías.</p>
-      <button class="form-submit" type="submit">Continuar en WhatsApp →</button>
       <p class="form-fallback" role="status" hidden>¿No se abrió? <a rel="noreferrer">Abrir el borrador en esta pestaña</a></p>
     </form>
 
@@ -368,18 +374,28 @@
 
 </main>
 
-<footer id="pie">
-  <div class="footer-brand">
-    <img src="/logo-rutas-y-rumbos.png" alt="Rutas y Rumbos">
-    <a href="https://github.com/Daves26" target="_blank" rel="noopener noreferrer" class="footer-github-link" aria-label="Visitar GitHub">
-      <svg class="icono" aria-hidden="true" width="0.96875em" height="1em"><use href="/iconos.svg#github"/></svg>
+<footer class="site-footer" id="pie">
+  <p class="footer-title">De San Gil<br><em>al mundo.</em></p>
+  <picture>
+    <source media="(max-width: 480px)" srcset="/footer-caribe-movil.webp" width="960" height="840">
+    <img class="footer-art" src="/footer-caribe.webp" alt="" width="2400" height="900" loading="lazy" decoding="async">
+  </picture>
+  <div class="footer-base">
+    <a class="footer-brand" href="#home" aria-label="Rutas y Rumbos, volver al inicio">
+      <svg viewBox="222 282 575 308" width="64" height="34" aria-hidden="true">
+        <image href="/logo-rutas-y-rumbos.png" width="1024" height="1024" filter="url(#tinta)"/>
+      </svg>
+      <span>Rutas y Rumbos</span>
     </a>
-  </div>
-  <p class="footer-copy">© Rutas y Rumbos · Agencia de viajes · San Gil, Santander</p>
-  <div class="footer-links">
-    <a href="tel:3107777106">310 777 7106</a>
-    <a href="mailto:rutasyrumbos2004@hotmail.com">Correo</a>
-    <a href="https://wa.me/573107777106" target="_blank">WhatsApp</a>
+    <p class="footer-copy">© Rutas y Rumbos, agencia de viajes en San Gil, Santander</p>
+    <div class="footer-links">
+      <a href="tel:3107777106">310 777 7106</a>
+      <a href="mailto:rutasyrumbos2004@hotmail.com">Correo</a>
+      <a href="https://wa.me/573107777106" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="https://github.com/Daves26" target="_blank" rel="noopener noreferrer" class="footer-github-link" aria-label="Visitar GitHub">
+        <svg class="icono" aria-hidden="true" width="0.96875em" height="1em"><use href="/iconos.svg#github"/></svg>
+      </a>
+    </div>
   </div>
 </footer>
 </body>

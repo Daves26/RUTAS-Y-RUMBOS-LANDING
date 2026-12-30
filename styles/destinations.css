@@ -178,7 +178,7 @@
   .dest-card:first-child .dest-img-container { min-height: clamp(134px, 38vw, 180px); }
   .dest-card:first-child .dest-img { object-position: center 24%; }
   .dest-img-container::after {
-    background: linear-gradient(0deg, rgb(2 25 29 / 91%), rgb(2 25 29 / 62%) 46%, transparent 92%);
+    background: linear-gradient(0deg, rgb(4 28 50 / 91%), rgb(4 28 50 / 62%) 46%, transparent 92%);
   }
   .dest-info { overflow-wrap: anywhere; }
   .dest-name { font-size: 1.125rem; }
@@ -211,7 +211,7 @@
     width: 24px;
     height: 24px;
     border: 0;
-    background: #edf1eb;
+    background: var(--mist);
     color: var(--ink);
     translate: 0 -50%;
     backdrop-filter: none;

@@ -3,9 +3,9 @@
 .p-feat { display: flex; align-items: center; gap: 10px; }
 .p-feat .icono { color: var(--orange); }
 .partnership-logo-container { display: flex; justify-content: center; }
-.partnership-logo { max-width: min(74%, 460px); height: auto; }
+.partnership-logo { width: min(100%, 520px); height: auto; }
 @media (max-width: 920px) {
   .partnership-logo-container { justify-content: start; }
-  .partnership-logo { max-width: min(65%, 230px); }
+  .partnership-logo { width: min(100%, 320px); }
   .partnership-features { flex-direction: column; }
 }

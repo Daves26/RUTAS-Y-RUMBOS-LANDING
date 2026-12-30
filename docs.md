@@ -86,12 +86,16 @@ Rutas y Rumbos Landing/
 
 ### Video de portada
 
-El video parte de una [toma aérea de Ruvim M](https://www.pexels.com/video/top-view-of-beach-waves-crashing-on-seashore-4183071/) con [licencia de Pexels](https://www.pexels.com/license/). Los archivos están en `public/`. Para sustituir la toma, actualiza cada MP4 y el WebP del mismo nombre.
+El video parte de una [toma aérea de Ruvim M](https://www.pexels.com/video/top-view-of-beach-waves-crashing-on-seashore-4183071/) con [licencia de Pexels](https://www.pexels.com/license/). Los archivos están en `public/`. El mar está recoloreado a azul caribe en los propios archivos. Para sustituir la toma, actualiza cada MP4 y el WebP del mismo nombre.
 
 | Relación ancho/alto de pantalla | Video | Resolución |
 | --- | --- | --- |
 | Desde 4/5 | `olas-full-hd.mp4` | 1920 × 1080 |
 | Inferior a 4/5 | `olas-movil-hd.mp4` | 960 × 1440 |
+
+### Paleta
+
+Los colores compartidos por la portada y las fichas están en `styles/tokens.css`: azules caribe y el naranja del logo (`#ff6600`). El paisaje del footer (`footer-caribe.webp` y `footer-caribe-movil.webp`) usa los mismos tonos.
 
 ### Fichas de destinos
 

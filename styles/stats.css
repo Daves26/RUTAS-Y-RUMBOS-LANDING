@@ -2,13 +2,13 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: clamp(38px, 4.5vw, 80px) var(--gutter);
-  background: var(--ink);
+  background: var(--ocean);
   color: white;
 }
 .stat-item { text-align: center; }
 .stat-item + .stat-item { border-left: 1px solid #ffffff36; }
 .stat-num { font-size: clamp(36px,3.8vw,72px); font-weight: 500; line-height: 1; letter-spacing: -.065em; }
-.stat-label { font-size: clamp(14px, 1.1vw, 19px); color: #e4f3ef; margin-top: 10px; }
+.stat-label { font-size: clamp(14px, 1.1vw, 19px); color: var(--sky-text); margin-top: 10px; }
 @media(max-width: 760px) {
   .stats-strip { grid-template-columns: 1fr 1fr; gap: 32px 0; padding-inline: 12px; }
   .stat-item:nth-child(odd) { border: none; }

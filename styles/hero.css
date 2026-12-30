@@ -7,7 +7,7 @@
   display: grid;
   align-items: center;
   padding: max(128px, 15svh) var(--gutter) max(106px, 12svh);
-  background: #0c555d url('/olas-full-hd.webp') center / cover;
+  background: var(--ocean) url('/olas-full-hd.webp') center / cover;
   overflow: hidden;
 }
 .hero-film, .hero::before {
@@ -23,8 +23,8 @@
   content: '';
   z-index: -1;
   background:
-    linear-gradient(180deg, rgb(0 28 39 / 53%), transparent 28%, transparent 74%, rgb(3 31 35 / 38%)),
-    linear-gradient(95deg, rgb(0 32 43 / 69%) 0%, rgb(0 41 51 / 50%) 34%, rgb(3 37 43 / 11%) 66%, transparent 85%);
+    linear-gradient(180deg, rgb(3 30 54 / 53%), transparent 28%, transparent 74%, rgb(4 33 58 / 38%)),
+    linear-gradient(95deg, rgb(3 38 68 / 69%) 0%, rgb(4 50 86 / 50%) 34%, rgb(5 46 80 / 11%) 66%, transparent 85%);
 }
 .hero-copy { position: relative; z-index: 1; width: fit-content; }
 .hero-kicker, .scroll-link {
@@ -101,9 +101,9 @@
   padding: 0 clamp(27px, 2.1vw, 44px);
   transition: background-color .3s, transform .3s var(--ease-out), color .3s;
 }
-.hero .btn-primary { background: #ff762b; color: #102424; font-weight: 700; }
-.btn-ghost { background: rgb(6 52 56 / 12%); border: 1px solid rgb(255 255 255 / 64%); }
-.hero .btn-primary:hover { background: #ff8a46; transform: translateY(-2px); }
+.hero .btn-primary { background: var(--accent); color: var(--deep); font-weight: 700; }
+.btn-ghost { background: rgb(8 56 94 / 12%); border: 1px solid rgb(255 255 255 / 64%); }
+.hero .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 .btn-primary:hover svg { transform: translateX(4px); }
 .btn-ghost:hover { background: #fff; color: var(--ink); transform: translateY(-2px); }
 .postmark {
@@ -145,12 +145,12 @@
   border-radius: 50%;
 }
 .film-toggle svg {
-  background: rgb(0 31 37 / 42%);
+  background: rgb(4 36 63 / 42%);
   border-radius: 50%;
   transition: background-color .25s;
 }
 .film-toggle[hidden], .film-toggle:not(.playing) .pause, .film-toggle.playing .play { display: none; }
-.film-toggle:is(:hover, :focus-visible) svg { background: rgb(0 31 37 / 68%); }
+.film-toggle:is(:hover, :focus-visible) svg { background: rgb(4 36 63 / 68%); }
 .film-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
 
 @media (max-aspect-ratio: 6/5) {
@@ -163,8 +163,8 @@
   .hero-film { object-position: 58% center; }
   .hero::before {
     background:
-      linear-gradient(180deg, rgb(0 29 40 / 45%), transparent 23%, rgb(0 24 32 / 10%) 70%, rgb(0 22 27 / 40%)),
-      linear-gradient(100deg, rgb(0 30 42 / 69%), rgb(0 35 47 / 43%) 72%, rgb(0 34 43 / 5%));
+      linear-gradient(180deg, rgb(3 32 58 / 45%), transparent 23%, rgb(3 28 50 / 10%) 70%, rgb(3 26 46 / 40%)),
+      linear-gradient(100deg, rgb(3 36 64 / 69%), rgb(4 42 74 / 43%) 72%, rgb(4 42 74 / 5%));
   }
   .hero h1 { font-size: min(17.3vw, 12.4svh); }
   .hero-copy { width: 100%; }
@@ -174,7 +174,7 @@
   .hero-actions { display: grid; grid-template-columns: 1.1fr 1fr; max-width: 400px; gap: 10px; margin-top: 30px; }
   .btn-primary, .btn-ghost { min-height: 50px; font-size: clamp(13px, 3.55vw, 16px); padding: 0 6px; gap: 9px; }
   .btn-primary svg { width: 18px; }
-  .btn-ghost { background: rgb(3 40 47 / 30%); }
+  .btn-ghost { background: rgb(5 48 82 / 30%); }
   .postmark { display: none; }
   .hero-bottom { bottom: max(22px, env(safe-area-inset-bottom)); }
   .scroll-link { font-size: 9px; gap: 7px; }

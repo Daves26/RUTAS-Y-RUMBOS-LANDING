@@ -29,9 +29,6 @@
 
 :root {
   --gutter: max(5.4vw, (100vw - 1680px) / 2);
-  --ink: #0c3439;
-  --orange: #ff691a;
-  --sand: #faf9f5;
   --serif: 'Instrument Serif', Georgia, serif;
 }
 

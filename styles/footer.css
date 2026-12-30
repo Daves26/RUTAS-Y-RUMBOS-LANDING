@@ -1,98 +1,107 @@
-/* Footer */
-footer {
-  border-top: 1px solid var(--glass-border);
-  padding: 36px var(--gutter);
-  padding-bottom: max(36px, env(safe-area-inset-bottom));
+/* El paisaje llena el footer: el titular va en su cielo y los enlaces sobre la tierra. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.01);
+  justify-content: space-between;
+  min-height: clamp(340px, 31vw, 620px);
+  overflow: hidden;
+  color: #fff;
+}
+.footer-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+/* Funde el cielo con la página y oscurece la base para leer los enlaces. */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(var(--sand), rgb(253 250 245 / 0) 20%),
+    linear-gradient(0deg, rgb(6 36 63 / 96%), rgb(6 36 63 / 82%) 56px, rgb(6 36 63 / 0) 170px);
 }
 
-.footer-github-link {
-  font-size: 33px;
-  color: var(--muted-text);
-  transition: color 0.2s ease, transform 0.3s var(--ease-out);
-  text-decoration: none;
+.footer-title {
+  padding: clamp(12px, 1.4vw, 28px) var(--gutter) 0;
+  color: var(--ink);
+  font-size: clamp(38px, 3.7vw, 72px);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+.footer-title em {
+  font-family: var(--serif);
+  font-size: 1.22em;
+  font-weight: 400;
+  line-height: .88;
+  letter-spacing: -.02em;
+}
+
+.footer-base {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 0 32px;
+  padding: 0 var(--gutter) max(12px, env(safe-area-inset-bottom));
 }
-
-.footer-github-link:hover {
-  color: var(--white);
-  transform: translateY(-2px);
-}
+.footer-base a { color: inherit; text-decoration: none; }
+.footer-base a:focus-visible { outline-color: #fff; outline-offset: 0; }
 
 .footer-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-footer img {
-  height: 36px;
-  flex-shrink: 0;
-}
-
-.footer-copy {
-  font-size: clamp(12px, 0.2vw + 0.75rem, 13px);
-  color: var(--muted-text);
-  font-weight: 400;
-  max-width: 22rem;
-  line-height: 1.5;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px clamp(10px, 3.5vw, 24px);
-  justify-content: center;
-  align-items: center;
-}
-
-.footer-links a {
-  font-size: 15px;
-  min-height: 44px;
-  padding: 8px 4px;
   display: inline-flex;
   align-items: center;
-  color: var(--muted-text);
-  text-decoration: none;
-  transition: color 0.2s;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+.footer-brand svg { width: 48px; height: auto; }
+
+.footer-copy { color: var(--sky-text); font-size: 13px; line-height: 1.5; }
+
+.footer-links { display: flex; align-items: center; gap: clamp(20px, 2vw, 34px); }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .45em;
+  transition: text-decoration-color .25s;
+}
+.footer-links a:hover { text-decoration-color: var(--orange); }
+.footer-links .footer-github-link {
+  justify-content: center;
+  min-width: 44px;
+  margin-right: -12px;
+  font-size: 19px;
 }
 
-.footer-links a:hover {
-  color: var(--white);
-  text-decoration: underline;
-  text-decoration-color: var(--orange);
+@media (max-width: 860px) {
+  .footer-art { object-position: 60% 100%; }
+  .footer-copy { order: 1; width: 100%; }
 }
-
-@media (min-width: 769px) {
-  footer {
-    padding: 48px var(--gutter);
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-    gap: 24px;
-  }
-
-  .footer-brand {
-    justify-content: flex-start;
-  }
-
-  .footer-copy {
-    max-width: none;
-  }
-
-  .footer-links a {
-    font-size: 13px;
-    min-height: 0;
-    padding: 0;
-  }
+/* El móvil usa su propia composición, con la ruta, el sol y las palmas más juntos. */
+@media (max-width: 480px) {
+  .site-footer { min-height: 410px; }
+  .footer-art { height: calc(100% - 44px); object-position: 50% 100%; }
+  .site-footer { background: linear-gradient(0deg, var(--deep) 60px, var(--sand) 60px); }
+  .site-footer::before { background:
+    linear-gradient(var(--sand), rgb(253 250 245 / 0) 34%),
+    linear-gradient(0deg, var(--deep) 60px, rgb(6 36 63 / 86%) 104px, rgb(6 36 63 / 0) 190px); }
+  .footer-brand { width: 100%; }
+  .footer-links { width: 100%; justify-content: space-between; gap: 12px; }
+  .footer-copy { font-size: 12px; }
 }

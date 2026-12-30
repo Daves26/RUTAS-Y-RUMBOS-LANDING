@@ -8,13 +8,13 @@
 .highlight-inner {
   border-radius: 24px;
   overflow: hidden;
-  background: #edf1eb;
+  background: var(--mist);
 }
 .highlight-logo {
   align-self: stretch;
   display: grid;
   place-items: center;
-  background: linear-gradient(90deg,#10343b63,#022a3166),url('/olas-full-hd.webp') center / cover;
+  background: linear-gradient(90deg,#0a2f4f4d,#06243f59),url('/olas-full-hd.webp') center / cover;
 }
 .highlight-logo img { width: 48%; height: auto; transform: translateX(12%) rotate(-12deg); filter: brightness(0) invert(1); }
 .highlight-text { padding: clamp(36px, 5vw, 90px) min(var(--gutter), 96px) clamp(36px, 5vw, 90px) 0; }

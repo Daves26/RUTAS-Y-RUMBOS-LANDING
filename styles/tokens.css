@@ -1,5 +1,16 @@
 /* Design tokens — light theme */
 :root {
+  /* Paleta compartida por la portada y las fichas: azul caribe + naranja del logo */
+  --ink: #0a2f4f;        /* azul marino: textos y barra fija */
+  --deep: #06243f;       /* azul noche: menú y base del footer */
+  --ocean: #0a5e94;      /* azul mar: franjas y bloques destacados */
+  --mist: #e4f3fc;       /* celeste: paneles */
+  --mist-line: #a9d3ec;  /* celeste: bordes */
+  --sky-text: #dff1fc;   /* textos secundarios sobre azul */
+  --muted: #44596c;      /* textos secundarios sobre fondo claro */
+  --sand: #fdfaf5;
+  --accent: #ff6600;     /* naranja del logo: botones */
+  --accent-hover: #ff8330;
   --orange: #ff6600;
   --orange-light: #ff8c42;
   --dark: #f5f4f0;
@@ -13,7 +24,5 @@
   --muted-text: #66615d;
   --orange-subtle: rgba(255, 102, 0, 0.07);
   --orange-glow: rgba(255, 102, 0, 0.25);
-  --form-bg: rgba(0, 0, 0, 0.03);
-  --select-bg: #ffffff;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -39,7 +39,7 @@ h2 em {
   margin-top: clamp(34px, 4vw, 72px);
 }
 .service-card { border-top: 1px solid var(--glass-border); padding-top: 30px; }
-.service-icon { font-size: 24px; margin-bottom: 18px; color: #df570f; }
+.service-icon { font-size: 24px; margin-bottom: 18px; color: #d95700; }
 .service-card h3 {
   font-size: clamp(21px, 1.7vw, 32px);
   letter-spacing: -.035em;
@@ -48,7 +48,7 @@ h2 em {
 }
 .service-card p, .highlight-text p, .partnership-text {
   font-size: clamp(16px, 1.1vw, 19px);
-  color: #475f61;
+  color: var(--muted);
   line-height: 1.65;
   max-width: 55ch;
 }
